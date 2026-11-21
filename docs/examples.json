@@ -1,0 +1,4228 @@
+[
+  {
+    "scenario": 1,
+    "title": "Full consultation transcript",
+    "story": "Paste a whole Doctor/Patient dialogue: six constraints read at once, and the diclofenac gel × aspirin-allergy conflict is flagged for the doctor to confirm.",
+    "request": {
+      "user_query": "Not great, doctor. My arthritis in my knees has been acting up severely for the past two weeks. The pain is constant, and I'm having trouble climbing the stairs at home. I'm a 68-year-old female, by the way. Yes, I tried it, but after a few days, my stomach started hurting a lot. I think it's irritating my ulcer. Plus, I read that since I'm on Ramipril for my high blood pressure, I should be careful with some painkillers. Okay, I will stop it. Is there anything else I can take? I'm highly allergic to aspirin, so please don't prescribe anything related to that. Also, I am a strict vegetarian, so any capsules must not have gelatin. That sounds much better. Thank you, doctor. I'll get that from the pharmacy.",
+      "doctor_response": "Good afternoon, Mrs. Sharma. How have you been feeling since our last visit? I'm sorry to hear that. Have you been taking the oral ibuprofen we discussed last time? That's a very good point. NSAIDs like oral ibuprofen can irritate the stomach, especially with a history of ulcers, and can also interfere with your blood pressure medication. Let's stop the oral ibuprofen immediately. Noted. Since we want to avoid oral NSAIDs due to your stomach and blood pressure, let's try a topical treatment. I'm going to recommend a diclofenac sodium topical gel. You can apply it directly to your knees up to four times a day.",
+      "context": {
+        "age": null,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": true
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 43866,
+          "name": "Pyrigesic  Gel 30gm",
+          "score": 0.6775,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 103.0,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 103)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 158072,
+          "name": "Dagmol 500mg Tablet",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 2.9,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Budget option among matches (Rs 2.9)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 102451,
+          "name": "Glenpar 650 mg Tablet 10's",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 19.4,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Mid-range option among matches (Rs 19.4)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 168308,
+          "name": "Animol 500mg Tablet",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 4.7,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Budget option among matches (Rs 4.7)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 103886,
+          "name": "Auspara 650 Tablet 10's",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 19.5,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Mid-range option among matches (Rs 19.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 110165,
+          "name": "Qualipar 650Mg Tablet 15's",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 30.5,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Premium option among matches (Rs 30.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 147807,
+          "name": "Synamol P 125mg Tablet",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 4.9,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Budget option among matches (Rs 4.9)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 101167,
+          "name": "Paracetamol 500 Tablet (Kaithy) 10's",
+          "score": 0.5575,
+          "score_breakdown": {
+            "relevance": 0.303,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 20.0,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "symptom:joint pain:paracetamol",
+          "reasons": [
+            "Commonly used for joint pain: paracetamol (paracetamol)",
+            "Mid-range option among matches (Rs 20)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [
+        {
+          "advice": "diclofenac",
+          "kind": "salt",
+          "excluded_products": 600,
+          "reason": "Allergy: acetylsalicylic acid",
+          "message": "Conflict flagged for review: every product matching the advice (diclofenac) conflicts with this patient (Allergy: acetylsalicylic acid). It is held back for the doctor to confirm; safe alternatives are shown meanwhile."
+        }
+      ],
+      "patient_profile": {
+        "age": 68,
+        "gender": "female",
+        "conditions": [
+          "peptic ulcer",
+          "hypertension",
+          "vegetarian"
+        ],
+        "allergies": [
+          "acetylsalicylic acid"
+        ],
+        "avoid": [
+          "gelatin",
+          "ibuprofen",
+          "systemic nsaid"
+        ],
+        "current_medications": [
+          "ibuprofen",
+          "ramipril"
+        ],
+        "condition_sources": {
+          "peptic ulcer": "conversation",
+          "hypertension": "conversation",
+          "vegetarian": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "age": 68,
+        "gender": "female",
+        "symptoms": [
+          "joint pain"
+        ],
+        "conditions": [
+          "peptic ulcer",
+          "hypertension"
+        ],
+        "advised_medicines": [
+          {
+            "name": "diclofenac",
+            "form": "gel"
+          }
+        ],
+        "avoid": [
+          "gelatin",
+          "ibuprofen",
+          "systemic nsaid"
+        ],
+        "allergies": [
+          "acetylsalicylic acid"
+        ],
+        "current_medications": [
+          "ramipril",
+          "ibuprofen"
+        ],
+        "preferred_forms": [
+          "gel",
+          "cream",
+          "ointment",
+          "spray",
+          "lotion",
+          "capsule"
+        ],
+        "dietary": [
+          "vegetarian"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 1382,
+        "excluded_by_safety": 996,
+        "top_exclusion_reasons": {
+          "Allergy: acetylsalicylic acid": 670,
+          "Advised to avoid: systemic nsaid": 480,
+          "Systemic NSAIDs/aspirin can worsen ulcers and cause bleeding": 480,
+          "Paediatric product; patient is not a child": 321,
+          "Capsule shell may contain gelatin (not labelled vegetarian)": 40,
+          "Contains animal-derived ingredient": 16,
+          "Pain-relief rub with unlisted composition (these usually contain salicylates/NSAIDs)": 4,
+          "Advised to avoid: gelatin": 1
+        },
+        "latency_ms": 1393
+      }
+    }
+  },
+  {
+    "scenario": 2,
+    "title": "Hinglish: \"sugar aur BP\"",
+    "story": "Read as diabetes + hypertension; 'avoid oral painkillers' blocks NSAID tablets but keeps the advised gel.",
+    "request": {
+      "user_query": "Meri mummy ko sugar aur BP hai, knee pain bahut hai.",
+      "doctor_response": "Avoid oral painkillers because of her kidneys. Use a diclofenac gel on the knee.",
+      "context": {
+        "age": 68,
+        "gender": "female",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 23875,
+          "name": "Voltaren Emulgel, 15 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 50.0,
+          "price_band": "budget",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 1 %",
+            "Preferred dosage form: gel",
+            "Budget option among matches (Rs 50)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 62299,
+          "name": "Diclofam Gel 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 60.0,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 1 %w/w",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 60)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 287789,
+          "name": "Tura Gel 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 129.0,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 1 %w/w",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 129)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 23317,
+          "name": "Valfen Gel 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 53.17,
+          "price_band": "budget",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 1 %w/w",
+            "Preferred dosage form: gel",
+            "Budget option among matches (Rs 53.17)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 54429,
+          "name": "Accunac-Dg Gel 30Gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 64.5,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 64.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 30632,
+          "name": "Voveran Max Gel  30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 167.5,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 2.3 %w/w",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 167.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 54457,
+          "name": "Alock Gel 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 69.0,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 69)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 307240,
+          "name": "Daze Power Nano Gel 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 168.0,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "diclofenac"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:diclofenac",
+          "reasons": [
+            "Matches advised salt: diclofenac 4 %w/w",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 168)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 68,
+        "gender": "female",
+        "conditions": [
+          "diabetes",
+          "hypertension"
+        ],
+        "condition_sources": {
+          "diabetes": "conversation",
+          "hypertension": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "gender": "female",
+        "symptoms": [
+          "joint pain"
+        ],
+        "conditions": [
+          "diabetes",
+          "hypertension"
+        ],
+        "advised_medicines": [
+          {
+            "name": "diclofenac",
+            "form": "gel"
+          }
+        ],
+        "preferred_forms": [
+          "gel",
+          "cream",
+          "ointment",
+          "spray",
+          "lotion"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 2,
+        "top_exclusion_reasons": {
+          "Contains sugar (not labelled sugar-free); unsuitable for diabetes": 2
+        },
+        "latency_ms": 373
+      }
+    }
+  },
+  {
+    "scenario": 3,
+    "title": "Shampoo + supplement, vegetarian",
+    "story": "Two salts in two forms: 2% ketoconazole shampoos first, then biotin; gelatin capsules removed.",
+    "request": {
+      "user_query": "Lots of dandruff and hair fall. I'm strictly vegetarian.",
+      "doctor_response": "Ketoconazole 2% shampoo twice a week, plus a biotin supplement.",
+      "context": {
+        "age": 27,
+        "gender": "female",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 220992,
+          "name": "Ketoclean 2% Shampoo",
+          "score": 0.925,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 67.96,
+          "price_band": "budget",
+          "form": "shampoo",
+          "ingredients": [
+            "ketoconazole"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:ketoconazole",
+          "reasons": [
+            "Matches advised salt and strength: ketoconazole 2 %w/v",
+            "Preferred dosage form: shampoo",
+            "Budget option among matches (Rs 67.96)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 195196,
+          "name": "Jacanzole Shampoo",
+          "score": 0.925,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 120.0,
+          "price_band": "mid-range",
+          "form": "shampoo",
+          "ingredients": [
+            "ketoconazole"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:ketoconazole",
+          "reasons": [
+            "Matches advised salt and strength: ketoconazole 2 %w/v",
+            "Preferred dosage form: shampoo",
+            "Mid-range option among matches (Rs 120)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 53387,
+          "name": "Nizoket 60Ml Shampoo",
+          "score": 0.925,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 160.0,
+          "price_band": "premium",
+          "form": "shampoo",
+          "ingredients": [
+            "ketoconazole"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:ketoconazole",
+          "reasons": [
+            "Matches advised salt and strength: ketoconazole 2 %w/w",
+            "Preferred dosage form: shampoo",
+            "Premium option among matches (Rs 160)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 311867,
+          "name": "Biotin Forte Tablet 10's",
+          "score": 0.8375,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 14.9,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "biotin"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:biotin",
+          "reasons": [
+            "Matches advised salt: biotin 10 mg",
+            "Budget option among matches (Rs 14.9)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 107957,
+          "name": "Bitmin-7 Tablet 10's",
+          "score": 0.8375,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 133.5,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "biotin"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:biotin",
+          "reasons": [
+            "Matches advised salt: biotin 10000 mcg",
+            "Mid-range option among matches (Rs 133.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 32074,
+          "name": "CO Bio R 20 Tablet 10's",
+          "score": 0.8375,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 270.0,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "biotin"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:biotin",
+          "reasons": [
+            "Matches advised salt: biotin 20 mg",
+            "Premium option among matches (Rs 270)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 276158,
+          "name": "Novegrow Anti Hair Fall Shampoo 100 ml",
+          "score": 0.705,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 351.0,
+          "price_band": "premium",
+          "form": "shampoo",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:shampoo",
+          "reasons": [
+            "Matches need: shampoo",
+            "Preferred dosage form: shampoo",
+            "Premium option among matches (Rs 351)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 94732,
+          "name": "VLCC Hair Fall ControlÂ Shampoo, 350 ml (Buy 1 Get 1 Free)",
+          "score": 0.6962,
+          "score_breakdown": {
+            "relevance": 0.321,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 298.0,
+          "price_band": "mid-range",
+          "form": "shampoo",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:shampoo",
+          "reasons": [
+            "Matches need: shampoo",
+            "Preferred dosage form: shampoo",
+            "Mid-range option among matches (Rs 298)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 27,
+        "gender": "female",
+        "conditions": [
+          "vegetarian"
+        ],
+        "condition_sources": {
+          "vegetarian": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "symptoms": [
+          "hair fall",
+          "dandruff"
+        ],
+        "advised_medicines": [
+          {
+            "name": "ketoconazole",
+            "strength": "2 %",
+            "form": "shampoo"
+          },
+          {
+            "name": "biotin"
+          }
+        ],
+        "preferred_forms": [
+          "shampoo"
+        ],
+        "product_needs": [
+          "shampoo"
+        ],
+        "dietary": [
+          "vegetarian"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 1312,
+        "excluded_by_safety": 208,
+        "top_exclusion_reasons": {
+          "Capsule shell may contain gelatin (not labelled vegetarian)": 179,
+          "Contains animal-derived ingredient": 51,
+          "Men's product": 3
+        },
+        "latency_ms": 985
+      }
+    }
+  },
+  {
+    "scenario": 4,
+    "title": "Diabetic: sugar-free syrup only",
+    "story": "Exact salt (dextromethorphan) and form (syrup); every sugary syrup excluded.",
+    "request": {
+      "user_query": "Dry tickly cough for 4 days, worse at night. I'm diabetic.",
+      "doctor_response": "Take a dextromethorphan cough syrup, but make sure it's sugar-free. Avoid regular syrups.",
+      "context": {
+        "age": 54,
+        "gender": "male",
+        "known_conditions": [
+          "diabetes"
+        ],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 122271,
+          "name": "Suntuss DR Sugar Free Menthol-Lemon Flavour Syrup 100 ml",
+          "score": 0.935,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 75.0,
+          "price_band": "mid-range",
+          "form": "syrup",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 15 mg",
+            "Preferred dosage form: syrup",
+            "Sugar-free, suitable for diabetes",
+            "Mid-range option among matches (Rs 75)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 256917,
+          "name": "Delkodin DC Sugar Free Syrup 100 ml",
+          "score": 0.935,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 135.0,
+          "price_band": "premium",
+          "form": "syrup",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 15 mg",
+            "Preferred dosage form: syrup",
+            "Sugar-free, suitable for diabetes",
+            "Premium option among matches (Rs 135)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 2362,
+          "name": "Alex Sugar Free Cough Lozenges 10's",
+          "score": 0.815,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 124.0,
+          "price_band": "premium",
+          "form": "lozenge",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 5 mg",
+            "Sugar-free, suitable for diabetes",
+            "Premium option among matches (Rs 124)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 193237,
+          "name": "Dezex 5mg Tablet",
+          "score": 0.7775,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 29.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 5 mg",
+            "Budget option among matches (Rs 29)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 12466,
+          "name": "Lastuss CT Tablet 10's",
+          "score": 0.7775,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 34.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 10 mg",
+            "Budget option among matches (Rs 34)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 88731,
+          "name": "Ascoril D 5mg Ginger-Lemon Cough Lozenges 10's",
+          "score": 0.7775,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 71.5,
+          "price_band": "mid-range",
+          "form": "lozenge",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 5 mg",
+            "Mid-range option among matches (Rs 71.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 287234,
+          "name": "Softdmr Lozenges 10's",
+          "score": 0.7775,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 112.5,
+          "price_band": "premium",
+          "form": "lozenge",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 5 mg",
+            "Premium option among matches (Rs 112.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 304485,
+          "name": "DX-20 Tablet 10's",
+          "score": 0.7775,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.03,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 37.4,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "dextromethorphan"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:dextromethorphan",
+          "reasons": [
+            "Matches advised salt: dextromethorphan 20 mg",
+            "Budget option among matches (Rs 37.4)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 54,
+        "gender": "male",
+        "conditions": [
+          "diabetes"
+        ],
+        "condition_sources": {
+          "diabetes": "context"
+        }
+      },
+      "extracted_intent": {
+        "symptoms": [
+          "dry cough"
+        ],
+        "conditions": [
+          "diabetes"
+        ],
+        "advised_medicines": [
+          {
+            "name": "dextromethorphan",
+            "form": "syrup"
+          }
+        ],
+        "preferred_forms": [
+          "syrup"
+        ],
+        "dietary": [
+          "sugar-free"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 455,
+        "top_exclusion_reasons": {
+          "Contains sugar (not labelled sugar-free); unsuitable for diabetes": 455,
+          "Paediatric product; patient is not a child": 25
+        },
+        "latency_ms": 156
+      }
+    }
+  },
+  {
+    "scenario": 5,
+    "title": "Vegetarian: no fish oil",
+    "story": "Omega-3 advised, but fish oil is animal-derived: plant omega-3 (flaxseed, algal) offered instead; fish-oil products and gelatin softgels removed.",
+    "request": {
+      "user_query": "I'm a strict vegetarian. My triglycerides are high.",
+      "doctor_response": "Take omega-3 fatty acid capsules, 1000 mg once daily, along with diet changes.",
+      "context": {
+        "age": 45,
+        "gender": "male",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 299494,
+          "name": "Neat Vegan Omega 369 Soft Veg Capsules,10 Count",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 20.5,
+          "price_band": "budget",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Budget option among matches (Rs 20.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 94634,
+          "name": "Oziva Plant Based 1000 mg Omega 369, 60 Capsules",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 467.5,
+          "price_band": "mid-range",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Mid-range option among matches (Rs 467.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 94799,
+          "name": "Vlado's Himalayan Organics Vegan Omega 3, 90 Capsules",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 1170.5,
+          "price_band": "premium",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Premium option among matches (Rs 1170.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 47468,
+          "name": "Apollo Life Flaxseed Oil Omega 3-6-9 1000 mg, 30 Capsules",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 310.5,
+          "price_band": "budget",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Budget option among matches (Rs 310.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 301780,
+          "name": "Revital Omega 3 Vegetarian 1000Mg Flaxseed Oil Capsule, 60 Count",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 785.0,
+          "price_band": "mid-range",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Mid-range option among matches (Rs 785)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 72239,
+          "name": "RawRX Vegan Omega-3 | Best DHA + EPA + ALA Oil-based Formula | For Hair Growth, Heart & Joint Health, 60 Capsules",
+          "score": 0.7975,
+          "score_breakdown": {
+            "relevance": 0.385,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 1190.0,
+          "price_band": "premium",
+          "form": "capsule",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": true,
+          "matched_intent": "veg-alt:omega 3",
+          "reasons": [
+            "Plant-based omega-3 (flaxseed / ALA / algal): vegetarian alternative to fish oil",
+            "Preferred dosage form: capsule",
+            "Marked 100% vegetarian",
+            "Premium option among matches (Rs 1190)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [
+        {
+          "advice": "omega-3-triglycerides incl. other esters and acids",
+          "kind": "salt",
+          "excluded_products": 600,
+          "reason": "Contains animal-derived ingredient",
+          "message": "Conflict flagged for review: every product matching the advice (omega-3-triglycerides incl. other esters and acids) conflicts with this patient (Contains animal-derived ingredient). It is held back for the doctor to confirm; safe alternatives are shown meanwhile."
+        }
+      ],
+      "patient_profile": {
+        "age": 45,
+        "gender": "male",
+        "conditions": [
+          "vegetarian"
+        ],
+        "condition_sources": {
+          "vegetarian": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "advised_medicines": [
+          {
+            "name": "omega-3-triglycerides incl. other esters and acids",
+            "form": "capsule"
+          }
+        ],
+        "preferred_forms": [
+          "capsule"
+        ],
+        "dietary": [
+          "vegetarian"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 620,
+        "excluded_by_safety": 612,
+        "top_exclusion_reasons": {
+          "Contains animal-derived ingredient": 600,
+          "Capsule shell may contain gelatin (not labelled vegetarian)": 359,
+          "Women's product": 6
+        },
+        "latency_ms": 244
+      }
+    }
+  },
+  {
+    "scenario": 6,
+    "title": "Blood thinner, elderly father",
+    "story": "'No ibuprofen or aspirin' read as avoid; warfarin is his current medicine, never recommended; paracetamol only.",
+    "request": {
+      "user_query": "My father is 75 and takes warfarin. He has a headache and body pain.",
+      "doctor_response": "Paracetamol 500 mg if needed. No ibuprofen or aspirin.",
+      "context": {
+        "age": 75,
+        "gender": "male",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 158072,
+          "name": "Dagmol 500mg Tablet",
+          "score": 0.865,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 2.9,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt and strength: paracetamol 500 mg",
+            "Budget option among matches (Rs 2.9)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 26010,
+          "name": "Crocin 500 mg Tablet 15's",
+          "score": 0.865,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 18.45,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt and strength: paracetamol 500 mg",
+            "Mid-range option among matches (Rs 18.45)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 259909,
+          "name": "Pars-500 Tablet 10's",
+          "score": 0.865,
+          "score_breakdown": {
+            "relevance": 0.55,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 23.0,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt and strength: paracetamol 500 mg",
+            "Premium option among matches (Rs 23)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 270279,
+          "name": "Cipmol Tablet 10's",
+          "score": 0.7402,
+          "score_breakdown": {
+            "relevance": 0.425,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 306.8,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Same salt (paracetamol) at 600 mg; advised 500 mg",
+            "Premium option among matches (Rs 306.8)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 159816,
+          "name": "Pararut 650mg Tablet",
+          "score": 0.7336,
+          "score_breakdown": {
+            "relevance": 0.419,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 10.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Same salt (paracetamol) at 650 mg; advised 500 mg",
+            "Budget option among matches (Rs 10)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 73385,
+          "name": "Cmol-650 Tablet 10's",
+          "score": 0.7336,
+          "score_breakdown": {
+            "relevance": 0.419,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 18.0,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Same salt (paracetamol) at 650 mg; advised 500 mg",
+            "Mid-range option among matches (Rs 18)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 222345,
+          "name": "Tyledol 650mg Tablet",
+          "score": 0.7336,
+          "score_breakdown": {
+            "relevance": 0.419,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 11.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Same salt (paracetamol) at 650 mg; advised 500 mg",
+            "Budget option among matches (Rs 11)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 2001,
+          "name": "ACTMIN 650MG TABLET",
+          "score": 0.7336,
+          "score_breakdown": {
+            "relevance": 0.419,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 21.5,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Same salt (paracetamol) at 650 mg; advised 500 mg",
+            "Premium option among matches (Rs 21.5)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 75,
+        "gender": "male",
+        "conditions": [
+          "bleeding risk"
+        ],
+        "avoid": [
+          "acetylsalicylic acid",
+          "ibuprofen"
+        ],
+        "current_medications": [
+          "warfarin"
+        ],
+        "condition_sources": {
+          "bleeding risk": "conversation"
+        },
+        "notes": [
+          "Takes warfarin (anticoagulant): applying 'bleeding risk' cautions."
+        ]
+      },
+      "extracted_intent": {
+        "gender": "male",
+        "symptoms": [
+          "body ache",
+          "headache"
+        ],
+        "advised_medicines": [
+          {
+            "name": "paracetamol",
+            "strength": "500 mg"
+          }
+        ],
+        "avoid": [
+          "ibuprofen",
+          "acetylsalicylic acid"
+        ],
+        "current_medications": [
+          "warfarin"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 14,
+        "top_exclusion_reasons": {
+          "Paediatric product; patient is not a child": 13,
+          "Women's product": 1
+        },
+        "latency_ms": 665
+      }
+    }
+  },
+  {
+    "scenario": 7,
+    "title": "Toddler fever",
+    "story": "Age 2: tablets and adult products removed; paracetamol suspensions/syrups only.",
+    "request": {
+      "user_query": "My 2 year old has fever of 101F since last night.",
+      "doctor_response": "Give paracetamol suspension 120mg/5ml as per body weight. No tablets.",
+      "context": {
+        "age": 2,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 24075,
+          "name": "Winopar 250 mg Syrup 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 13.0,
+          "price_band": "budget",
+          "form": "syrup",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 250 mg/5ml",
+            "Preferred dosage form: syrup",
+            "Paediatric formulation",
+            "Budget option among matches (Rs 13)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 104441,
+          "name": "Pyrigesic-120 Oral Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 38.0,
+          "price_band": "mid-range",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 120 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 38)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 71428,
+          "name": "Dolodart DS Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 42.5,
+          "price_band": "premium",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 250 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Premium option among matches (Rs 42.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 140686,
+          "name": "Lupipara 125 mg Syrup 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 14.99,
+          "price_band": "budget",
+          "form": "syrup",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 125 mg",
+            "Preferred dosage form: syrup",
+            "Paediatric formulation",
+            "Budget option among matches (Rs 14.99)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 65937,
+          "name": "Dolopar 120 Oral Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 38.0,
+          "price_band": "mid-range",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 120 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 38)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 125849,
+          "name": "PA-250 Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 42.5,
+          "price_band": "premium",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 250 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Premium option among matches (Rs 42.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 59350,
+          "name": "Parasyp 125 Oral Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 19.5,
+          "price_band": "budget",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 125 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Budget option among matches (Rs 19.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 83021,
+          "name": "Dolodart 120 Suspension 60 ml",
+          "score": 0.9725,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 38.0,
+          "price_band": "mid-range",
+          "form": "suspension",
+          "ingredients": [
+            "paracetamol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:paracetamol",
+          "reasons": [
+            "Matches advised salt: paracetamol 120 mg",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 38)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 2
+      },
+      "extracted_intent": {
+        "age": 2,
+        "symptoms": [
+          "fever"
+        ],
+        "advised_medicines": [
+          {
+            "name": "paracetamol",
+            "form": "suspension"
+          }
+        ],
+        "preferred_forms": [
+          "tablet",
+          "suspension"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 342,
+        "top_exclusion_reasons": {
+          "Adult-dose or unknown oral form; a paediatric formulation is needed for a child": 342
+        },
+        "latency_ms": 566
+      }
+    }
+  },
+  {
+    "scenario": 8,
+    "title": "Child diarrhoea: 3 products",
+    "story": "ORS powder + zinc syrup + probiotic sachet, all child-appropriate.",
+    "request": {
+      "user_query": "My 5 year old has loose motions since yesterday.",
+      "doctor_response": "Give ORS after every stool, zinc syrup for 14 days, and a probiotic sachet.",
+      "context": {
+        "age": 5,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 24652,
+          "name": "Zifra Syrup 60 ml",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 6.55,
+          "price_band": "budget",
+          "form": "syrup",
+          "ingredients": [
+            "zinc sulfate"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:zinc supplement",
+          "reasons": [
+            "In advised class: zinc supplement (zinc sulfate)",
+            "Preferred dosage form: syrup",
+            "Budget option among matches (Rs 6.55)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 13171,
+          "name": "Ozolab Sachets 1.8gm",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 5.5,
+          "price_band": "budget",
+          "form": "powder",
+          "ingredients": [
+            "lactic acid producing organisms"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:probiotic",
+          "reasons": [
+            "In advised class: probiotic (lactic acid producing organisms)",
+            "Preferred dosage form: powder",
+            "Budget option among matches (Rs 5.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 24422,
+          "name": "Z & D DS 10 Suspension 15 ml",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 120.5,
+          "price_band": "mid-range",
+          "form": "suspension",
+          "ingredients": [
+            "zinc sulfate"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:zinc supplement",
+          "reasons": [
+            "In advised class: zinc supplement (zinc sulfate)",
+            "Preferred dosage form: suspension",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 120.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 41298,
+          "name": "Biozora Orange & Vanilla Gluten Free Powder 0.84 gm",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 33.5,
+          "price_band": "mid-range",
+          "form": "powder",
+          "ingredients": [
+            "saccharomyces boulardii"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:probiotic",
+          "reasons": [
+            "In advised class: probiotic (saccharomyces boulardii)",
+            "Preferred dosage form: powder",
+            "Mid-range option among matches (Rs 33.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 128080,
+          "name": "Medizinc Syrup 200 ml",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 190.0,
+          "price_band": "premium",
+          "form": "syrup",
+          "ingredients": [
+            "zinc sulfate"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:zinc supplement",
+          "reasons": [
+            "In advised class: zinc supplement (zinc sulfate)",
+            "Preferred dosage form: syrup",
+            "Paediatric formulation",
+            "Premium option among matches (Rs 190)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 35115,
+          "name": "ProGG RF Sachet 0.5 gm",
+          "score": 0.8625,
+          "score_breakdown": {
+            "relevance": 0.413,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 46.5,
+          "price_band": "premium",
+          "form": "powder",
+          "ingredients": [
+            "lactobacillus rhamnosus"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:probiotic",
+          "reasons": [
+            "In advised class: probiotic (lactobacillus rhamnosus)",
+            "Preferred dosage form: powder",
+            "Premium option among matches (Rs 46.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 286443,
+          "name": "Prolyte ORS Refreshing Orange Flavour Powder 4.2 gm",
+          "score": 0.7778,
+          "score_breakdown": {
+            "relevance": 0.328,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 4.0,
+          "price_band": "budget",
+          "form": "powder",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:ors",
+          "reasons": [
+            "Matches need: ors",
+            "Preferred dosage form: powder",
+            "Budget option among matches (Rs 4)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 110496,
+          "name": "Ors Orange Powder Sachet 21.8 gm",
+          "score": 0.7767,
+          "score_breakdown": {
+            "relevance": 0.327,
+            "dosage_form": 0.15,
+            "patient_fit": 0.15,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 25.0,
+          "price_band": "mid-range",
+          "form": "powder",
+          "ingredients": [
+            "glucose",
+            "potassium chloride",
+            "sodium chloride",
+            "sodium citrate"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:ors",
+          "reasons": [
+            "Matches need: ors",
+            "Preferred dosage form: powder",
+            "Mid-range option among matches (Rs 25)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 5
+      },
+      "extracted_intent": {
+        "age": 5,
+        "symptoms": [
+          "diarrhoea"
+        ],
+        "advised_classes": [
+          "ors",
+          "zinc supplement",
+          "probiotic"
+        ],
+        "class_forms": {
+          "zinc supplement": "syrup",
+          "probiotic": "powder"
+        },
+        "preferred_forms": [
+          "syrup",
+          "powder"
+        ],
+        "product_needs": [
+          "ors"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 640,
+        "excluded_by_safety": 9,
+        "top_exclusion_reasons": {
+          "Phenylephrine is not advised under 6 years": 5,
+          "Adult product; patient is a child": 2,
+          "Choline salicylate is not advised under 16 years": 1,
+          "Aspirin/salicylates are not advised under 16 (Reye's syndrome risk)": 1,
+          "Adult-dose or unknown oral form; a paediatric formulation is needed for a child": 1
+        },
+        "latency_ms": 318
+      }
+    }
+  },
+  {
+    "scenario": 9,
+    "title": "Brand refill: Asthalin inhaler",
+    "story": "Brand -> salt (salbutamol); inhaler forms only, across price bands.",
+    "request": {
+      "user_query": "My Asthalin inhaler is finished, need a refill.",
+      "doctor_response": "Continue salbutamol inhaler, 2 puffs when needed.",
+      "context": {
+        "age": 24,
+        "gender": "female",
+        "known_conditions": [
+          "asthma"
+        ],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 27483,
+          "name": "Salbair Transpules 2.5 ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 12.0,
+          "price_band": "budget",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 2.5 mg",
+            "Preferred dosage form: inhaler",
+            "Budget option among matches (Rs 12)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 68531,
+          "name": "Leoresp 1.25 mg/2.5 ml Mistpules 5's",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 40.0,
+          "price_band": "mid-range",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 1.25 mg",
+            "Preferred dosage form: inhaler",
+            "Mid-range option among matches (Rs 40)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 126308,
+          "name": "Ascoair Inhaler 200 MDI",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 142.0,
+          "price_band": "premium",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 100 mcg",
+            "Preferred dosage form: inhaler",
+            "Premium option among matches (Rs 142)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 200649,
+          "name": "Axamol 2.5mg Respules 2.5ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 22.0,
+          "price_band": "budget",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 2.5 mg",
+            "Preferred dosage form: inhaler",
+            "Budget option among matches (Rs 22)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 3427,
+          "name": "Asthalin Respules 5 x 2.5 ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 40.0,
+          "price_band": "mid-range",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 2.5 mg",
+            "Preferred dosage form: inhaler",
+            "Mid-range option among matches (Rs 40)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 3420,
+          "name": "Asthalin 100 mcg Inhaler 200 Mdi",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 168.5,
+          "price_band": "premium",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 100 mcg",
+            "Preferred dosage form: inhaler",
+            "Premium option among matches (Rs 168.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 85200,
+          "name": "Axodil 0.63 mg Respules 5x2.5 ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 57.0,
+          "price_band": "mid-range",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 0.63 mg",
+            "Preferred dosage form: inhaler",
+            "Mid-range option among matches (Rs 57)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 88223,
+          "name": "Ibires Nexhaler 200 mdi",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 202.0,
+          "price_band": "premium",
+          "form": "inhaler",
+          "ingredients": [
+            "salbutamol"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:salbutamol",
+          "reasons": [
+            "Matches advised salt: salbutamol 50 mcg",
+            "Preferred dosage form: inhaler",
+            "Premium option among matches (Rs 202)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 24,
+        "gender": "female",
+        "conditions": [
+          "asthma"
+        ],
+        "condition_sources": {
+          "asthma": "context"
+        }
+      },
+      "extracted_intent": {
+        "advised_medicines": [
+          {
+            "name": "salbutamol",
+            "form": "inhaler"
+          }
+        ],
+        "preferred_forms": [
+          "inhaler"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 270,
+        "excluded_by_safety": 4,
+        "top_exclusion_reasons": {
+          "Paediatric product; patient is not a child": 4
+        },
+        "latency_ms": 114
+      }
+    }
+  },
+  {
+    "scenario": 10,
+    "title": "Eye infection: route-aware",
+    "story": "Moxifloxacin eye drops only: no oral tablets of the same salt.",
+    "request": {
+      "user_query": "Red sticky eye since morning.",
+      "doctor_response": "Moxifloxacin eye drops, 1 drop 3 times a day for 5 days.",
+      "context": {
+        "age": 35,
+        "gender": "male",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 213273,
+          "name": "AP H 0.5% Eye Drop",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 13.48,
+          "price_band": "budget",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 %w/v",
+            "Preferred dosage form: drops",
+            "Budget option among matches (Rs 13.48)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 191304,
+          "name": "Moxiase 0.25% Eye Drop",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 93.0,
+          "price_band": "mid-range",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 %w/v",
+            "Preferred dosage form: drops",
+            "Mid-range option among matches (Rs 93)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 39053,
+          "name": "Mighty Mox 0.5mg Eye Drops 5ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 135.5,
+          "price_band": "premium",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 mg",
+            "Preferred dosage form: drops",
+            "Premium option among matches (Rs 135.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 196970,
+          "name": "Zoxicin Eye/Ear Drops",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 15.0,
+          "price_band": "budget",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 %w/v",
+            "Preferred dosage form: drops",
+            "Budget option among matches (Rs 15)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 154366,
+          "name": "Metox Eye Drop",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 95.0,
+          "price_band": "mid-range",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 %",
+            "Preferred dosage form: drops",
+            "Mid-range option among matches (Rs 95)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 110958,
+          "name": "Moxpearl 0.5% Eye Drops 5 ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 135.5,
+          "price_band": "premium",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 0.5 %w/v",
+            "Preferred dosage form: drops",
+            "Premium option among matches (Rs 135.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 200673,
+          "name": "Bmox Eye Drop",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 36.0,
+          "price_band": "budget",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 5 mg/5ml",
+            "Preferred dosage form: drops",
+            "Budget option among matches (Rs 36)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 249595,
+          "name": "Moxitech Eye Drops 5 ml",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 95.0,
+          "price_band": "mid-range",
+          "form": "drops",
+          "ingredients": [
+            "moxifloxacin"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:moxifloxacin",
+          "reasons": [
+            "Matches advised salt: moxifloxacin 5 mg",
+            "Preferred dosage form: drops",
+            "Mid-range option among matches (Rs 95)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 35,
+        "gender": "male"
+      },
+      "extracted_intent": {
+        "advised_medicines": [
+          {
+            "name": "moxifloxacin",
+            "form": "drops"
+          }
+        ],
+        "preferred_forms": [
+          "drops"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 0,
+        "top_exclusion_reasons": {},
+        "latency_ms": 385
+      }
+    }
+  },
+  {
+    "scenario": 11,
+    "title": "Pregnant, heartburn",
+    "story": "Pregnancy detected from text; antacid gels, anything with sodium bicarbonate removed.",
+    "request": {
+      "user_query": "I'm 6 months pregnant and get heartburn after meals.",
+      "doctor_response": "An antacid gel or liquid after meals is fine. Avoid anything with sodium bicarbonate.",
+      "context": {
+        "age": 29,
+        "gender": "female",
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 46606,
+          "name": "Gasoquick Gel Sachet 10ml",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 12.0,
+          "price_band": "budget",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium hydroxide",
+            "silicones",
+            "sorbitol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide, magnesium hydroxide); also contains silicones, sorbitol",
+            "Preferred dosage form: gel",
+            "Budget option among matches (Rs 12)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 163185,
+          "name": "Savocid Oral Gel",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 78.0,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium hydroxide",
+            "silicones",
+            "sorbitol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide, magnesium hydroxide); also contains silicones, sorbitol",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 78)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 217183,
+          "name": "Bloat Oral Gel",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 135.0,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium hydroxide",
+            "silicones"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide, magnesium hydroxide); also contains silicones",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 135)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 284466,
+          "name": "Gasoquick 3S Sugar Free Mint Flavour Gel Sachet 10 ml",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 19.0,
+          "price_band": "budget",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium hydroxide",
+            "silicones",
+            "sorbitol"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide, magnesium hydroxide); also contains silicones, sorbitol",
+            "Preferred dosage form: gel",
+            "Budget option among matches (Rs 19)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 236978,
+          "name": "Zybol Oral Gel",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 78.0,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "magaldrate",
+            "silicones"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (magaldrate); also contains silicones",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 78)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 257223,
+          "name": "Wellam-MPS Sugar Free Mint Flavour Gel 200 ml",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 145.0,
+          "price_band": "premium",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium hydroxide",
+            "smethicone"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide, magnesium hydroxide); also contains smethicone",
+            "Preferred dosage form: gel",
+            "Premium option among matches (Rs 145)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 160827,
+          "name": "Magapol Gel",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 29.0,
+          "price_band": "budget",
+          "form": "gel",
+          "ingredients": [
+            "magaldrate",
+            "silicones"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (magaldrate); also contains silicones",
+            "Preferred dosage form: gel",
+            "Budget option among matches (Rs 29)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 237098,
+          "name": "Shicid Gel Mint Sugar Free",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 80.0,
+          "price_band": "mid-range",
+          "form": "gel",
+          "ingredients": [
+            "aluminium hydroxide",
+            "magnesium",
+            "silicones"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "class:antacid",
+          "reasons": [
+            "In advised class: antacid (aluminium hydroxide); also contains magnesium, silicones",
+            "Preferred dosage form: gel",
+            "Mid-range option among matches (Rs 80)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 29,
+        "gender": "female",
+        "conditions": [
+          "acid reflux",
+          "pregnancy"
+        ],
+        "avoid": [
+          "sodium bicarbonate"
+        ],
+        "condition_sources": {
+          "acid reflux": "conversation",
+          "pregnancy": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "gender": "female",
+        "pregnant": true,
+        "symptoms": [
+          "acidity"
+        ],
+        "conditions": [
+          "acid reflux"
+        ],
+        "advised_classes": [
+          "antacid"
+        ],
+        "class_forms": {
+          "antacid": "gel"
+        },
+        "avoid": [
+          "sodium bicarbonate"
+        ],
+        "preferred_forms": [
+          "gel"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 167,
+        "excluded_by_safety": 1,
+        "top_exclusion_reasons": {
+          "Advised to avoid: sodium bicarbonate": 1
+        },
+        "latency_ms": 149
+      }
+    }
+  },
+  {
+    "scenario": 12,
+    "title": "High BP, blocked nose",
+    "story": "Amlodipine implies hypertension; saline sprays, no decongestants.",
+    "request": {
+      "user_query": "Blocked nose from a cold. I take amlodipine for BP.",
+      "doctor_response": "Use a saline nasal spray and steam inhalation.",
+      "context": {
+        "age": 60,
+        "gender": "male",
+        "known_conditions": [
+          "hypertension"
+        ],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 60664,
+          "name": "Otrivin Saline Nasal Spray 10 ml",
+          "score": 0.705,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 80.0,
+          "price_band": "mid-range",
+          "form": "spray",
+          "ingredients": [
+            "sodium chloride"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Mid-range option among matches (Rs 80)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 13071,
+          "name": "Otrinoz Saline Nasal Spray 10 ml",
+          "score": 0.7017,
+          "score_breakdown": {
+            "relevance": 0.327,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 47.1,
+          "price_band": "budget",
+          "form": "spray",
+          "ingredients": [
+            "sodium chloride"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Budget option among matches (Rs 47.1)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 64765,
+          "name": "Naselin Saline Nasal Spray, 20 ml",
+          "score": 0.6896,
+          "score_breakdown": {
+            "relevance": 0.315,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 47.0,
+          "price_band": "budget",
+          "form": "spray",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Budget option among matches (Rs 47)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 253278,
+          "name": "Sozel Saline Nasal Spray 20 ml",
+          "score": 0.6885,
+          "score_breakdown": {
+            "relevance": 0.314,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 79.0,
+          "price_band": "mid-range",
+          "form": "spray",
+          "ingredients": [
+            "sodium chloride"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Mid-range option among matches (Rs 79)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 301827,
+          "name": "Florinse Isotonic Nasal Spray, 100 ml",
+          "score": 0.6841,
+          "score_breakdown": {
+            "relevance": 0.309,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 350.0,
+          "price_band": "premium",
+          "form": "spray",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Premium option among matches (Rs 350)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 289488,
+          "name": "Nostriheal Adult Nasal Spray, 10 ml",
+          "score": 0.6824,
+          "score_breakdown": {
+            "relevance": 0.307,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 90.0,
+          "price_band": "mid-range",
+          "form": "spray",
+          "ingredients": [],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Mid-range option among matches (Rs 90)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 282140,
+          "name": "Diaclear Saline Nasal Spray/Drops 20 ml",
+          "score": 0.6792,
+          "score_breakdown": {
+            "relevance": 0.304,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 53.0,
+          "price_band": "budget",
+          "form": "spray",
+          "ingredients": [
+            "benzalkonium",
+            "sodium chloride"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Budget option among matches (Rs 53)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 119933,
+          "name": "Noxguard Advanced Nasal Spray 25 ml",
+          "score": 0.6748,
+          "score_breakdown": {
+            "relevance": 0.3,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.0
+          },
+          "price": 699.0,
+          "price_band": "premium",
+          "form": "spray",
+          "ingredients": [
+            "bijora nimbu",
+            "samudra lavana"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "need:saline nasal spray",
+          "reasons": [
+            "Matches need: saline nasal spray",
+            "Preferred dosage form: spray",
+            "Premium option among matches (Rs 699)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 60,
+        "gender": "male",
+        "conditions": [
+          "hypertension"
+        ],
+        "current_medications": [
+          "amlodipine"
+        ],
+        "condition_sources": {
+          "hypertension": "context"
+        }
+      },
+      "extracted_intent": {
+        "symptoms": [
+          "cold"
+        ],
+        "current_medications": [
+          "amlodipine"
+        ],
+        "preferred_forms": [
+          "spray"
+        ],
+        "product_needs": [
+          "saline nasal spray"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 1116,
+        "excluded_by_safety": 135,
+        "top_exclusion_reasons": {
+          "Paediatric product; patient is not a child": 129,
+          "Oral decongestants (e.g. phenylephrine) can raise blood pressure": 6
+        },
+        "latency_ms": 539
+      }
+    }
+  },
+  {
+    "scenario": 13,
+    "title": "Baby diaper rash",
+    "story": "'8 month old' -> infant; zinc oxide rash creams, sunscreens with the same salt ranked down.",
+    "request": {
+      "user_query": "My 8 month old baby has red diaper rash.",
+      "doctor_response": "Zinc oxide nappy cream at every change, keep the area dry.",
+      "context": {
+        "age": null,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 39976,
+          "name": "Sofirash Cream 30 gm",
+          "score": 0.935,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.001
+          },
+          "price": 140.5,
+          "price_band": "mid-range",
+          "form": "cream",
+          "ingredients": [
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Matches advised salt: zinc oxide 15 %w/w",
+            "Preferred dosage form: cream",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 140.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 115732,
+          "name": "Rashcare Cream 20 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 79.5,
+          "price_band": "budget",
+          "form": "cream",
+          "ingredients": [
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Matches advised salt: zinc oxide 8.5 %w/w",
+            "Preferred dosage form: cream",
+            "Budget option among matches (Rs 79.5)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 302802,
+          "name": "Zio-Smile 15% Cream 30 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 103.0,
+          "price_band": "budget",
+          "form": "cream",
+          "ingredients": [
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Matches advised salt: zinc oxide 15 %w/w",
+            "Preferred dosage form: cream",
+            "Budget option among matches (Rs 103)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 118163,
+          "name": "Dermaseal-P Cream 20 gm",
+          "score": 0.8975,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 145.0,
+          "price_band": "mid-range",
+          "form": "cream",
+          "ingredients": [
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Matches advised salt: zinc oxide 10 %w/w",
+            "Preferred dosage form: cream",
+            "Mid-range option among matches (Rs 145)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 18701,
+          "name": "Rashfree Cream, 20 gm",
+          "score": 0.6875,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.112,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 261.0,
+          "price_band": "mid-range",
+          "form": "cream",
+          "ingredients": [
+            "benzalkonium",
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Contains advised salt zinc oxide 8.5 %w/w; also contains benzalkonium",
+            "Preferred dosage form: cream",
+            "Paediatric formulation",
+            "Mid-range option among matches (Rs 261)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 39808,
+          "name": "A-Derma Emollient Cream 50ml",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 430.0,
+          "price_band": "premium",
+          "form": "cream",
+          "ingredients": [
+            "benzoic acid",
+            "chlorphenesin",
+            "zinc oxide"
+          ],
+          "requires_prescription": true,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Contains advised salt zinc oxide; also contains benzoic acid, chlorphenesin",
+            "Preferred dosage form: cream",
+            "Premium option among matches (Rs 430)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 95438,
+          "name": "Lichansa Ointment 10 gm",
+          "score": 0.65,
+          "score_breakdown": {
+            "relevance": 0.275,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 33.0,
+          "price_band": "budget",
+          "form": "ointment",
+          "ingredients": [
+            "boric acid",
+            "clotrimazole",
+            "menthol",
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Contains advised salt zinc oxide 5 %; also contains boric acid, clotrimazole, menthol",
+            "Preferred dosage form: ointment",
+            "Budget option among matches (Rs 33)"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 35920,
+          "name": "Sunstop 19 Sunscreen Cream 60 gm",
+          "score": 0.6475,
+          "score_breakdown": {
+            "relevance": 0.522,
+            "dosage_form": 0.15,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": -0.25
+          },
+          "price": 361.0,
+          "price_band": "premium",
+          "form": "cream",
+          "ingredients": [
+            "zinc oxide"
+          ],
+          "requires_prescription": false,
+          "is_substitute": false,
+          "matched_intent": "med:zinc oxide",
+          "reasons": [
+            "Matches advised salt: zinc oxide",
+            "Preferred dosage form: cream",
+            "Premium option among matches (Rs 361)"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 0
+      },
+      "extracted_intent": {
+        "age": 0,
+        "symptoms": [
+          "itching"
+        ],
+        "advised_medicines": [
+          {
+            "name": "zinc oxide",
+            "form": "cream"
+          }
+        ],
+        "preferred_forms": [
+          "cream"
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 274,
+        "excluded_by_safety": 191,
+        "top_exclusion_reasons": {
+          "Adult-dose or unknown oral form; a paediatric formulation is needed for a child": 167,
+          "Tablets/capsules/chewables are not suitable for an infant": 167,
+          "Lidocaine is not advised under 2 years": 24,
+          "Phenylephrine is not advised under 6 years": 10,
+          "Psychotropic/opioid medicines for an infant need a specialist prescription": 1,
+          "Acetylsalicylic acid is not advised under 16 years": 1,
+          "Aspirin/salicylates are not advised under 16 (Reye's syndrome risk)": 1
+        },
+        "latency_ms": 86
+      }
+    }
+  },
+  {
+    "scenario": 14,
+    "title": "Exact strength not stocked",
+    "story": "Pantoprazole 30 mg doesn't exist: 20/40 mg offered and labelled as substitutes.",
+    "request": {
+      "user_query": "Gastritis",
+      "doctor_response": "Pantoprazole 30 mg once daily.",
+      "context": {
+        "age": 38,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 115446,
+          "name": "Syndropan-40 Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 6.5,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Budget option among matches (Rs 6.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 13249,
+          "name": "Panum 40 Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 70.5,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Mid-range option among matches (Rs 70.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 32970,
+          "name": "Protop 40 mg Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 89.39,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Premium option among matches (Rs 89.39)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 95035,
+          "name": "Pantoart Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 7.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Budget option among matches (Rs 7)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 52943,
+          "name": "Well-40 Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 70.5,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Mid-range option among matches (Rs 70.5)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 87186,
+          "name": "Pantocef-40mg Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 90.0,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Premium option among matches (Rs 90)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 85190,
+          "name": "Avepan 40mg Tablet 10S",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 8.0,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Budget option among matches (Rs 8)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 93039,
+          "name": "Panris 40 mg Tablet 10's",
+          "score": 0.7314,
+          "score_breakdown": {
+            "relevance": 0.416,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 71.0,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "pantoprazole"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:pantoprazole",
+          "reasons": [
+            "Same salt (pantoprazole) at 40 mg; 30 mg not available in catalog",
+            "Mid-range option among matches (Rs 71)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 38,
+        "conditions": [
+          "peptic ulcer"
+        ],
+        "condition_sources": {
+          "peptic ulcer": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "conditions": [
+          "peptic ulcer"
+        ],
+        "advised_medicines": [
+          {
+            "name": "pantoprazole",
+            "strength": "30 mg"
+          }
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 600,
+        "excluded_by_safety": 0,
+        "top_exclusion_reasons": {},
+        "latency_ms": 744
+      }
+    }
+  },
+  {
+    "scenario": 15,
+    "title": "Drug not in the catalog",
+    "story": "Nizatidine isn't sold: same-class H2 blockers offered.",
+    "request": {
+      "user_query": "Acid reflux at night",
+      "doctor_response": "Take nizatidine 150 mg twice daily.",
+      "context": {
+        "age": 40,
+        "gender": null,
+        "known_conditions": [],
+        "allergies": []
+      },
+      "top_k": 8,
+      "split_from_transcript": false
+    },
+    "response": {
+      "recommendations": [
+        {
+          "product_id": 163247,
+          "name": "Facid-AC Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 2.24,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "famotidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (famotidine)",
+            "Budget option among matches (Rs 2.24)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 219131,
+          "name": "Tinadin 150mg Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 9.02,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Mid-range option among matches (Rs 9.02)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 256663,
+          "name": "Retiva 150 Tablet 30's",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 40.8,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Premium option among matches (Rs 40.8)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 204589,
+          "name": "Famowal 20mg Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 2.38,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "famotidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (famotidine)",
+            "Budget option among matches (Rs 2.38)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 211600,
+          "name": "Niratin 300mg Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 9.17,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Mid-range option among matches (Rs 9.17)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 253766,
+          "name": "Peploc-150 Tablet 30's",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 42.0,
+          "price_band": "premium",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Premium option among matches (Rs 42)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 234834,
+          "name": "Afdiloc 300mg Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 2.81,
+          "price_band": "budget",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Budget option among matches (Rs 2.81)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        },
+        {
+          "product_id": 222054,
+          "name": "H2Loc 300mg Tablet",
+          "score": 0.645,
+          "score_breakdown": {
+            "relevance": 0.33,
+            "dosage_form": 0.09,
+            "patient_fit": 0.075,
+            "advice_fit": 0.15,
+            "penalties": 0.0
+          },
+          "price": 9.4,
+          "price_band": "mid-range",
+          "form": "tablet",
+          "ingredients": [
+            "ranitidine"
+          ],
+          "requires_prescription": true,
+          "is_substitute": true,
+          "matched_intent": "med:nizatidine",
+          "reasons": [
+            "nizatidine is not in the catalog; alternative with same therapeutic group (ranitidine)",
+            "Mid-range option among matches (Rs 9.4)",
+            "Prescription required to purchase"
+          ],
+          "warnings": []
+        }
+      ],
+      "advice_not_followed": [],
+      "patient_profile": {
+        "age": 40,
+        "conditions": [
+          "acid reflux"
+        ],
+        "condition_sources": {
+          "acid reflux": "conversation"
+        }
+      },
+      "extracted_intent": {
+        "symptoms": [
+          "acidity"
+        ],
+        "conditions": [
+          "acid reflux"
+        ],
+        "advised_medicines": [
+          {
+            "name": "nizatidine",
+            "strength": "150 mg"
+          }
+        ]
+      },
+      "audit": {
+        "extraction": {
+          "source": "rules",
+          "llm_error": null,
+          "dropped_mentions": [],
+          "added_by_rules": []
+        },
+        "candidates_considered": 322,
+        "excluded_by_safety": 0,
+        "top_exclusion_reasons": {},
+        "latency_ms": 290
+      }
+    }
+  }
+]

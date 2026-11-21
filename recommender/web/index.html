@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apollo — Clinical Intelligence</title>
+  <meta name="description" content="Health conversation in, 5–10 safe, explained Apollo pharmacy products out." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design tokens (same as the original Apollo UI) ── */
+    :root {
+      --brand:        #C0392B;
+      --brand-deep:   #922B21;
+      --brand-tint:   #FAF0EE;
+      --ink:          #111111;
+      --ink-mid:      #444444;
+      --ink-light:    #888888;
+      --rule:         #DDD8D2;
+      --bg:           #F8F6F3;
+      --surface:      #FFFFFF;
+      --surface-warm: #FDFBF9;
+      --ok:           #1E6E42;
+      --ok-tint:      #F0FAF4;
+      --ok-line:      #93D6AC;
+      --alert-tint:   #FEF2F0;
+      --alert-line:   #F5A99D;
+      --warn:         #8A5A00;
+      --warn-tint:    #FFF7E8;
+      --warn-line:    #EBC27A;
+      --shadow-sm:    0 1px 4px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-md:    0 2px 8px rgba(0,0,0,0.07), 0 8px 32px rgba(0,0,0,0.06);
+      --radius:       3px;
+      --radius-lg:    6px;
+      --font-serif:   'Cormorant Garamond', Georgia, serif;
+      --font-sans:    'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans); background: var(--bg); color: var(--ink);
+      height: 100vh; display: grid; grid-template-rows: auto 1fr auto;
+      grid-template-areas: "header" "main" "footer"; overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      grid-area: header; background: var(--surface); border-bottom: 1px solid var(--rule);
+      padding: 0 48px; display: flex; align-items: center; justify-content: space-between;
+      height: 64px; z-index: 100; box-shadow: 0 1px 0 var(--rule), var(--shadow-sm);
+    }
+    .header-brand { display: flex; align-items: baseline; gap: 16px; }
+    .header-wordmark { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1; cursor: pointer; }
+    .header-wordmark span { color: var(--brand); }
+    .header-divider { width: 1px; height: 20px; background: var(--rule); align-self: center; }
+    .header-subtitle { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); }
+    .header-right { display: flex; align-items: center; gap: 24px; }
+    .header-link { font-size: 0.75rem; color: var(--ink-mid); background: none; border: 0; cursor: pointer; font-family: var(--font-sans);
+                   letter-spacing: 0.04em; border-bottom: 1px solid transparent; padding: 2px 0; }
+    .header-link:hover { border-bottom-color: var(--brand); color: var(--ink); }
+    .header-status { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--ink-light); }
+    #status-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; transition: background 0.3s; }
+    #status-dot.online  { background: #27AE60; }
+    #status-dot.loading { background: var(--brand); animation: pulse 1.2s infinite; }
+    #status-dot.offline { background: #E74C3C; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── Main layout ── */
+    main { grid-area: main; display: grid; grid-template-columns: 1fr 420px; min-height: 0; }
+    .panel-conversation { display: flex; flex-direction: column; border-right: 1px solid var(--rule); min-height: 0; }
+
+    /* Welcome */
+    .welcome { flex: 1; overflow-y: auto; padding: 56px 56px 40px; display: flex; flex-direction: column; }
+    .welcome-eyebrow { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brand); margin-bottom: 20px; }
+    .welcome-heading { font-family: var(--font-serif); font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 400; line-height: 1.1; margin-bottom: 20px; max-width: 620px; }
+    .welcome-heading em { font-style: italic; color: var(--brand); }
+    .welcome-body { font-size: 0.9375rem; line-height: 1.75; color: var(--ink-mid); max-width: 540px; margin-bottom: 36px; font-weight: 300; }
+    .welcome-meta { display: flex; gap: 40px; margin-bottom: 44px; flex-wrap: wrap; }
+    .welcome-stat { display: flex; flex-direction: column; gap: 2px; }
+    .welcome-stat-number { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1; }
+    .welcome-stat-label { font-size: 0.6875rem; letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-light); }
+
+    .scenarios-label { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light);
+                       margin-bottom: 12px; display: flex; align-items: center; gap: 8px; max-width: 760px; }
+    .scenarios-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; max-width: 760px; }
+    .scenario { text-align: left; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+                padding: 12px 14px; cursor: pointer; font-family: var(--font-sans); box-shadow: var(--shadow-sm);
+                transition: box-shadow .18s, transform .18s, border-color .18s; }
+    .scenario:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-color: var(--brand); }
+    .scenario .n { font-family: var(--font-serif); font-size: 0.9rem; color: var(--brand); margin-right: 6px; }
+    .scenario b { font-family: var(--font-serif); font-size: 1.02rem; font-weight: 500; color: var(--ink); }
+    .scenario p { font-size: 0.75rem; color: var(--ink-light); line-height: 1.5; margin-top: 4px; font-weight: 300; }
+
+    /* Thread */
+    .thread { flex: 1; overflow-y: auto; padding: 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+    .thread::-webkit-scrollbar, .panel-results::-webkit-scrollbar, .welcome::-webkit-scrollbar { width: 4px; }
+    .thread::-webkit-scrollbar-thumb, .panel-results::-webkit-scrollbar-thumb, .welcome::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+    .msg-user { background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--brand); border-radius: var(--radius-lg);
+                padding: 20px 24px; box-shadow: var(--shadow-sm); }
+    .msg-label { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light);
+                 margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .msg-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .msg-text { font-size: 0.9375rem; line-height: 1.7; color: var(--ink-mid); font-weight: 300; white-space: pre-wrap; }
+    .msg-text b { font-weight: 500; color: var(--ink); }
+    .msg-text + .msg-text { margin-top: 8px; }
+    .ctx-line { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .intent-card { background: var(--surface-warm); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 20px 24px; box-shadow: var(--shadow-sm); }
+    .intent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin-top: 14px; }
+    .intent-field-label { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 6px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: var(--bg); border: 1px solid var(--rule); border-radius: 2px; padding: 2px 8px; font-size: 0.75rem; color: var(--ink-mid); }
+    .tag.alert   { background: var(--alert-tint); border-color: var(--alert-line); color: var(--brand-deep); }
+    .tag.success { background: var(--ok-tint); border-color: var(--ok-line); color: var(--ok); }
+    .tag.warn    { background: var(--warn-tint); border-color: var(--warn-line); color: var(--warn); }
+    .tag small { opacity: .7; }
+    .note { margin-top: 14px; font-size: 0.8125rem; font-style: italic; color: var(--warn); font-weight: 300; }
+    .timing-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.6875rem; color: var(--ink-light); margin-top: 14px; }
+    .timing-chip::before { content: '◎'; color: var(--brand); font-size: 0.6rem; }
+
+    /* Safety filter card */
+    .safety-head { display: flex; align-items: baseline; gap: 28px; margin-top: 12px; flex-wrap: wrap; }
+    .safety-num { font-family: var(--font-serif); font-size: 2.25rem; font-weight: 500; line-height: 1; }
+    .safety-num.brand { color: var(--brand); }
+    .safety-num-label { font-size: 0.6875rem; letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-light); margin-top: 4px; }
+    .excl { margin-top: 16px; display: grid; gap: 9px; }
+    .excl-row { display: grid; grid-template-columns: 1fr 56px; gap: 12px; align-items: end; }
+    .excl-text { font-size: 0.8125rem; color: var(--ink-mid); font-weight: 300; line-height: 1.4; }
+    .excl-bar { height: 2px; background: var(--rule); margin-top: 5px; border-radius: 1px; overflow: hidden; }
+    .excl-bar i { display: block; height: 100%; background: var(--brand); }
+    .excl-count { font-family: var(--font-serif); font-size: 1.05rem; text-align: right; color: var(--brand-deep); }
+
+    /* Skeleton */
+    .skeleton-block { height: 16px; background: linear-gradient(90deg, #eee 25%, #f8f8f8 50%, #eee 75%); background-size: 200% 100%;
+                      animation: shimmer 1.4s infinite; border-radius: 3px; margin-bottom: 8px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* ── Right panel: recommendations ── */
+    .panel-results { background: var(--bg); overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .results-header { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+    .results-title { font-family: var(--font-serif); font-size: 1.125rem; font-weight: 500; }
+    .results-count { font-size: 0.75rem; color: var(--ink-light); }
+    .results-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 40px 24px; }
+    .results-empty-icon { font-size: 2rem; opacity: 0.2; }
+    .results-empty-text { font-size: 0.8125rem; color: var(--ink-light); line-height: 1.6; max-width: 220px; }
+
+    .product-card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 16px 18px;
+                    box-shadow: var(--shadow-sm); transition: box-shadow 0.18s, transform 0.18s; position: relative; }
+    .product-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+    .product-card.rank-1 { border-left: 3px solid var(--brand); }
+    .product-rank { position: absolute; top: 16px; right: 16px; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 300; color: var(--rule); line-height: 1; }
+    .product-rank.rank-1 { color: var(--brand); font-weight: 500; }
+    .product-name { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; line-height: 1.35; margin-bottom: 4px; padding-right: 30px; }
+    .product-molecule { font-size: 0.8rem; color: var(--ink-light); font-style: italic; margin-bottom: 10px; font-family: var(--font-serif); }
+    .product-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .product-badge { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+                     background: var(--bg); border: 1px solid var(--rule); color: var(--ink-mid); }
+    .product-badge.rx  { background: var(--alert-tint); border-color: var(--alert-line); color: var(--brand-deep); }
+    .product-badge.otc { background: var(--ok-tint); border-color: var(--ok-line); color: var(--ok); }
+    .product-badge.sub { background: var(--warn-tint); border-color: var(--warn-line); color: var(--warn); }
+    .product-score-row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 4px; font-size: 11px; }
+    .product-score-num { font-weight: 600; color: var(--brand); }
+    .product-score-parts { color: var(--muted, #888); }
+    .product-score-bar { height: 2px; background: var(--rule); border-radius: 1px; margin-bottom: 10px; overflow: hidden; }
+    .product-score-fill { height: 100%; background: var(--brand); border-radius: 1px; transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .product-reasons { display: flex; flex-direction: column; gap: 4px; }
+    .product-reason { font-size: 0.75rem; color: var(--ink-mid); line-height: 1.5; display: flex; align-items: flex-start; gap: 6px; font-weight: 300; }
+    .product-reason-icon { color: #27AE60; font-size: 0.65rem; margin-top: 3px; flex-shrink: 0; }
+    .product-reason.warn { color: var(--warn); }
+    .product-reason.warn .product-reason-icon { color: var(--warn); }
+    .product-price { font-family: var(--font-serif); font-size: 1rem; font-weight: 500; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rule);
+                     display: flex; justify-content: space-between; align-items: baseline; }
+    .product-price span { font-size: 0.6875rem; font-weight: 400; color: var(--ink-light); font-family: var(--font-sans); }
+    .product-id { font-size: 0.6875rem; color: var(--ink-light); font-family: var(--font-sans); font-weight: 400; }
+    details.json { margin-top: 6px; }
+    details.json summary { font-size: 0.6875rem; letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-light); cursor: pointer; }
+    details.json pre { margin-top: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 10px;
+                       font-size: 0.6875rem; max-height: 360px; overflow: auto; color: var(--ink-mid); }
+
+    /* ── Footer: input bar ── */
+    footer { grid-area: footer; background: var(--surface); border-top: 1px solid var(--rule); padding: 10px 48px 12px; box-shadow: 0 -1px 0 var(--rule); }
+    .context-row { display: none; gap: 10px; margin-bottom: 10px; align-items: center; flex-wrap: wrap; }
+    .context-row.open { display: flex; }
+    .context-row label { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); }
+    .context-row input, .context-row select { font-family: var(--font-sans); font-size: 0.8125rem; color: var(--ink); background: var(--bg);
+           border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: 5px 10px; font-weight: 300; outline: none; }
+    .context-row input:focus, .context-row select:focus { border-color: var(--ink-mid); }
+    #ctx-age { width: 70px; } #ctx-cond, #ctx-allergy { width: 210px; }
+    .bar { display: flex; align-items: center; gap: 12px; }
+    .input-wrap { flex: 1; display: flex; align-items: center; background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+                  overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
+    .input-wrap:focus-within { border-color: var(--ink-mid); box-shadow: 0 0 0 3px rgba(17,17,17,0.06); }
+    .input-wrap input { flex: 1; border: none; background: transparent; padding: 0 16px; font-family: var(--font-sans); font-size: 0.9rem;
+                        color: var(--ink); font-weight: 300; outline: none; height: 34px; min-width: 0; }
+    .input-wrap input::placeholder { color: var(--ink-light); }
+    .input-sep { width: 1px; height: 20px; background: var(--rule); }
+    #btn-context { height: 34px; padding: 0 14px; background: transparent; border: 0; border-left: 1px solid var(--rule); font-family: var(--font-sans);
+                   font-size: 0.75rem; color: var(--ink-mid); cursor: pointer; letter-spacing: 0.04em; white-space: nowrap; }
+    #btn-context.on { color: var(--brand); }
+    #btn-submit { height: 34px; padding: 0 20px; background: var(--brand); color: #fff; border: none; font-family: var(--font-sans); font-size: 0.8125rem;
+                  font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: background 0.15s; white-space: nowrap; flex-shrink: 0; }
+    #btn-submit:hover:not(:disabled) { background: var(--brand-deep); }
+    #btn-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+    .footer-hint { font-size: 0.6875rem; color: var(--ink-light); white-space: nowrap; }
+
+    .error-card { background: var(--alert-tint); border: 1px solid var(--alert-line); border-radius: var(--radius-lg); padding: 16px 20px; }
+    .error-label { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: var(--brand-deep); margin-bottom: 6px; }
+    .error-msg { font-size: 0.875rem; color: var(--brand-deep); line-height: 1.6; font-weight: 300; }
+    .error-msg b { font-weight: 500; }
+    .error-card.blocked { border-left: 3px solid var(--brand); box-shadow: var(--shadow-sm); }
+    .panel-results .error-card.blocked { padding: 12px 14px; }
+    .panel-results .error-card.blocked .error-msg { font-size: 0.8rem; }
+    .hidden { display: none !important; }
+    .thread, .panel-results, .welcome { scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+
+    @media (max-width: 1000px) {
+      body { height: auto; overflow: auto; }
+      main { grid-template-columns: 1fr; }
+      header, footer { padding-left: 16px; padding-right: 16px; }
+      .welcome, .thread { padding: 28px 16px; }
+      .intent-grid { grid-template-columns: 1fr; }
+      .footer-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-brand">
+      <span class="header-wordmark" id="home">Apollo<span>.</span></span>
+      <div class="header-divider"></div>
+      <span class="header-subtitle">Clinical Intelligence</span>
+    </div>
+    <div class="header-right">
+      <button class="header-link" id="show-scenarios">Demo scenarios</button>
+      <div class="header-status"><div id="status-dot" class="loading"></div><span id="status-text">Loading catalog…</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel-conversation">
+      <div class="welcome" id="welcome-screen">
+        <p class="welcome-eyebrow">Apollo &mdash; Smart Product Recommender</p>
+        <h1 class="welcome-heading">Turn a health conversation<br>into a <em>safe recommendation.</em></h1>
+        <p class="welcome-body">
+          Enter what the user said and what the doctor advised. The pipeline understands the symptoms, salts, drug classes and
+          constraints, removes anything unsafe for this patient, and ranks 5–10 Apollo products &mdash; each with a reason you can check.
+        </p>
+        <div class="welcome-meta">
+          <div class="welcome-stat"><span class="welcome-stat-number">317K</span><span class="welcome-stat-label">Products indexed</span></div>
+          <div class="welcome-stat"><span class="welcome-stat-number">97.7%</span><span class="welcome-stat-label">Drugs mapped to ATC</span></div>
+          <div class="welcome-stat"><span class="welcome-stat-number">5</span><span class="welcome-stat-label">Pipeline stages</span></div>
+          <div class="welcome-stat"><span class="welcome-stat-number">6</span><span class="welcome-stat-label">Safety checks</span></div>
+        </div>
+        <div class="scenarios-label">Demo scenarios</div>
+        <div class="scenarios" id="scenarios"></div>
+      </div>
+      <div class="thread hidden" id="thread"></div>
+    </section>
+
+    <section class="panel-results" id="panel-results">
+      <div class="results-empty">
+        <div class="results-empty-icon">⚕</div>
+        <p class="results-empty-text">Product recommendations will appear here after you submit a conversation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="context-row" id="context-row">
+      <label for="ctx-age">Age</label><input id="ctx-age" type="number" min="0" max="120" placeholder="—">
+      <label for="ctx-gender">Gender</label>
+      <select id="ctx-gender"><option value="">—</option><option>female</option><option>male</option><option>other</option></select>
+      <label for="ctx-cond">Known conditions</label><input id="ctx-cond" placeholder="e.g. diabetes, hypertension">
+      <label for="ctx-allergy">Allergies</label><input id="ctx-allergy" placeholder="e.g. penicillin">
+    </div>
+    <div class="bar">
+      <div class="input-wrap">
+        <input id="in-user" placeholder="What the user says — or paste a full Doctor / Patient transcript…" autocomplete="off" />
+        <div class="input-sep"></div>
+        <input id="in-doctor" placeholder="What the doctor advised (optional)…" autocomplete="off" />
+        <button id="btn-context" title="Age, gender, known conditions, allergies">Patient context ▾</button>
+        <button id="btn-submit" disabled>Analyse →</button>
+      </div>
+      <span class="footer-hint">Ctrl + Enter</span>
+    </div>
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const thread = $("thread"), welcome = $("welcome-screen"), panelRes = $("panel-results");
+    const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const csv = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
+    let examples = [];
+
+    function setStatus(state, text) { $("status-dot").className = state; $("status-text").textContent = text; }
+
+    async function checkHealth() {
+      try {
+        const h = await (await fetch("/api/health")).json();
+        if (h.error) return setStatus("offline", "Failed to load");
+        if (h.ready) { setStatus("online", "Online — 317,407 products"); $("btn-submit").disabled = false; return; }
+        setStatus("loading", "Loading catalog…");
+      } catch { setStatus("offline", "API offline"); }
+      setTimeout(checkHealth, 1500);
+    }
+
+    async function loadScenarios() {
+      examples = await (await fetch("/api/examples")).json();
+      $("scenarios").innerHTML = examples.map((e, i) => `
+        <button class="scenario" data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><b>${esc(e.title)}</b><p>${esc(e.story)}</p></button>`).join("");
+      $("scenarios").querySelectorAll(".scenario").forEach((b) => b.onclick = () => runScenario(examples[b.dataset.i]));
+    }
+
+    function fillForm(e) {
+      const c = e.context || {};
+      $("in-user").value = e.user_query; $("in-doctor").value = e.doctor_response || "";
+      $("ctx-age").value = c.age ?? ""; $("ctx-gender").value = c.gender || "";
+      $("ctx-cond").value = (c.known_conditions || []).join(", "); $("ctx-allergy").value = (c.allergies || []).join(", ");
+      const hasCtx = Object.keys(c).length > 0;
+      $("context-row").classList.toggle("open", hasCtx); $("btn-context").classList.toggle("on", hasCtx);
+    }
+    function runScenario(e) { fillForm(e); if (!$("btn-submit").disabled) submit(); }
+
+    function showWelcome() { welcome.classList.remove("hidden"); thread.classList.add("hidden"); }
+
+    async function submit() {
+      const user_query = $("in-user").value.trim();
+      if (!user_query) return $("in-user").focus();
+      const context = {};
+      if ($("ctx-age").value !== "") context.age = Number($("ctx-age").value);
+      if ($("ctx-gender").value) context.gender = $("ctx-gender").value;
+      if (csv($("ctx-cond").value).length) context.known_conditions = csv($("ctx-cond").value);
+      if (csv($("ctx-allergy").value).length) context.allergies = csv($("ctx-allergy").value);
+      const body = { user_query, doctor_response: $("in-doctor").value.trim(), context, top_k: 8 };
+
+      welcome.classList.add("hidden"); thread.classList.remove("hidden"); thread.innerHTML = "";
+      $("btn-submit").disabled = true; setStatus("loading", "Analysing…");
+      appendConversation(body);
+      const sk = appendSkeleton();
+      panelRes.innerHTML = `<div class="results-empty"><div class="results-empty-icon">⚕</div><p class="results-empty-text">Analysing conversation…</p></div>`;
+      try {
+        const res = await fetch("/api/recommend", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const data = await res.json();
+        sk.remove();
+        if (!res.ok) { appendError(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)); setStatus("offline", "Request failed"); return; }
+        appendIntent(data); appendBlocked(data); appendSafety(data); renderResults(data, body);
+        setStatus("online", `Done — ${data.audit?.latency_ms ?? "—"}ms`);
+      } catch (err) {
+        sk.remove(); appendError("Could not reach the API. Is the server running?"); setStatus("offline", "API offline");
+      } finally { $("btn-submit").disabled = false; }
+    }
+
+    function card(cls, html) { const el = document.createElement("div"); el.className = cls; el.innerHTML = html; thread.appendChild(el); thread.scrollTop = thread.scrollHeight; return el; }
+    const tags = (items, cls = "") => items && items.length ? `<div class="tag-list">${items.map((i) => `<span class="tag ${cls}">${i}</span>`).join("")}</div>` : "";
+    const field = (label, html) => html ? `<div><div class="intent-field-label">${label}</div>${html}</div>` : "";
+
+    function appendConversation(b) {
+      const c = b.context, ctx = [];
+      if (c.age != null) ctx.push(`<span class="tag">age ${c.age}</span>`);
+      if (c.gender) ctx.push(`<span class="tag">${esc(c.gender)}</span>`);
+      (c.known_conditions || []).forEach((x) => ctx.push(`<span class="tag warn">${esc(x)}</span>`));
+      (c.allergies || []).forEach((x) => ctx.push(`<span class="tag alert">allergic: ${esc(x)}</span>`));
+      // a pasted "Doctor: … Patient: …" transcript is shown turn by turn
+      const turns = !b.doctor_response && b.user_query.split(/(?:^|\n|(?<=[.?!]\s?))\s*(Doctor|Dr|Patient|User|Assistant|Mother|Father|Parent)\s*:\s*/i);
+      const isTranscript = turns && turns.length >= 5;
+      const body = isTranscript
+        ? turns.slice(1).reduce((acc, x, i, arr) => i % 2 ? acc : acc + `<div class="msg-text"><b>${esc(x)}:</b> ${esc((arr[i + 1] || "").trim())}</div>`, "")
+        : `<div class="msg-text"><b>User:</b> ${esc(b.user_query)}</div>` +
+          (b.doctor_response ? `<div class="msg-text"><b>Doctor:</b> ${esc(b.doctor_response)}</div>` : "");
+      card("msg-user", `
+        <div class="msg-label">${isTranscript ? "Consultation transcript" : "Health conversation"}</div>
+        ${body}
+        ${ctx.length ? `<div class="ctx-line"><span class="intent-field-label" style="margin:0 4px 0 0;align-self:center">Profile</span>${ctx.join("")}</div>` : ""}`);
+    }
+
+    function appendSkeleton() {
+      return card("intent-card", `<div class="msg-label">Extracting clinical intent…</div>
+        <div class="skeleton-block" style="width:60%"></div><div class="skeleton-block" style="width:85%"></div><div class="skeleton-block" style="width:45%"></div>`);
+    }
+
+    function appendIntent(d) {
+      const p = d.patient_profile || {}, it = d.extracted_intent || {};
+      const e = (xs) => (xs || []).map(esc);
+      const patient = [p.age != null ? `age ${p.age}` : null, p.gender].filter(Boolean).map(esc);
+      const conds = (p.conditions || []).map((c) => esc(c) + (p.condition_sources?.[c] === "context" ? " <small>· profile</small>" : ""));
+      const meds = (it.advised_medicines || []).map((m) => esc([m.name, m.strength, m.form].filter(Boolean).join(" ")));
+      const avoid = [...e(p.allergies).map((x) => `allergy: ${x}`), ...e(p.avoid).map((x) => `avoid: ${x}`)];
+      card("intent-card", `
+        <div class="msg-label">Extracted clinical intent</div>
+        <div class="intent-grid">
+          ${field("Patient", tags(patient))}
+          ${field("Symptoms", tags(e(it.symptoms)))}
+          ${field("Conditions", tags(conds, "warn"))}
+          ${field("Allergies / Avoid", tags(avoid, "alert"))}
+          ${field("Recommended by doctor", tags([...meds, ...e(it.advised_classes)], "success"))}
+          ${field("Currently on", tags(e(p.current_medications)))}
+          ${field("Product needs", tags(e(it.product_needs), "success"))}
+          ${field("Preference", tags(e(it.medicine_systems), "success"))}
+        </div>
+        ${(p.notes || []).map((n) => `<div class="note">${esc(n)}</div>`).join("")}
+        <div class="timing-chip">Extraction: ${esc(d.audit?.extraction?.source || "rules")} &nbsp;·&nbsp; Total: ${d.audit?.latency_ms ?? "—"}ms</div>`);
+    }
+
+    function appendSafety(d) {
+      const a = d.audit || {}, rs = Object.entries(a.top_exclusion_reasons || {});
+      const max = Math.max(1, ...rs.map(([, n]) => n));
+      card("intent-card", `
+        <div class="msg-label">Safety filter</div>
+        <div class="safety-head">
+          <div><div class="safety-num">${(a.candidates_considered ?? 0).toLocaleString()}</div><div class="safety-num-label">Candidates checked</div></div>
+          <div><div class="safety-num brand">${(a.excluded_by_safety ?? 0).toLocaleString()}</div><div class="safety-num-label">Excluded as unsafe / unsuitable</div></div>
+          <div><div class="safety-num">${(d.recommendations || []).length}</div><div class="safety-num-label">Recommended</div></div>
+        </div>
+        ${rs.length ? `<div class="excl">${rs.map(([r, n]) => `
+          <div class="excl-row"><div><div class="excl-text">${esc(r)}</div><div class="excl-bar"><i style="width:${(100 * n / max).toFixed(0)}%"></i></div></div>
+          <div class="excl-count">${n.toLocaleString()}</div></div>`).join("")}</div>` : ""}`);
+    }
+
+    function blockedHtml(d) {
+      return (d.advice_not_followed || []).map((b) => `
+        <div class="error-card blocked">
+          <div class="error-label">⚠ Conflict flagged for review — ${esc(b.advice)}</div>
+          <div class="error-msg">All <b>${b.excluded_products.toLocaleString()}</b> matching products conflict with this patient:
+            <b>${esc(b.reason)}</b>. Held back for the doctor to confirm; safe alternatives are shown meanwhile.</div>
+        </div>`).join("");
+    }
+    function appendBlocked(d) {
+      const html = blockedHtml(d);
+      if (html) { const el = document.createElement("div"); el.innerHTML = html; [...el.children].forEach((c) => thread.appendChild(c)); }
+    }
+
+    function appendError(msg) { card("error-card", `<div class="error-label">Pipeline error</div><div class="error-msg">${esc(msg)}</div>`); }
+
+    const INTENT_LABEL = { med: "Advised salt", class: "Advised class", "veg-alt": "Veg alternative", symptom: "For symptom", need: "Product need", system: "Preference" };
+
+    function renderResults(d, req) {
+      const recs = d.recommendations || [];
+      panelRes.innerHTML = "";
+      if (!recs.length) {
+        panelRes.innerHTML = `<div class="results-empty"><div class="results-empty-icon">∅</div>
+          <p class="results-empty-text">No suitable product after safety filtering. Please consult a doctor.</p></div>`;
+        return;
+      }
+      panelRes.insertAdjacentHTML("beforeend", `<div class="results-header"><span class="results-title">Recommendations</span>
+        <span class="results-count">${recs.length} product${recs.length !== 1 ? "s" : ""}</span></div>`);
+      panelRes.insertAdjacentHTML("beforeend", blockedHtml(d));
+      const top = Math.max(...recs.map((r) => r.score));
+      recs.forEach((p, i) => {
+        const reasons = p.reasons.filter((r) => !/^Prescription required/.test(r) && !/option among matches/.test(r));
+        panelRes.insertAdjacentHTML("beforeend", `
+          <div class="product-card${i === 0 ? " rank-1" : ""}">
+            <div class="product-rank${i === 0 ? " rank-1" : ""}">#${i + 1}</div>
+            <div class="product-name">${esc(p.name)}</div>
+            <div class="product-molecule">${esc((p.ingredients || []).join(" + ") || "ingredients not listed")}</div>
+            <div class="product-meta">
+              ${p.requires_prescription ? '<span class="product-badge rx">Rx</span>' : '<span class="product-badge otc">OTC</span>'}
+              ${p.is_substitute ? '<span class="product-badge sub">Substitute</span>' : ""}
+              <span class="product-badge">${esc(p.form)}</span>
+              <span class="product-badge">${esc(INTENT_LABEL[p.matched_intent.split(":")[0]] || "")}</span>
+            </div>
+            <div class="product-score-row"><span class="product-score-num">Score ${Number(p.score).toFixed(2)}</span>
+              <span class="product-score-parts">${scoreParts(p.score_breakdown)}</span></div>
+            <div class="product-score-bar"><div class="product-score-fill" style="width:${Math.round(100 * p.score / top)}%"></div></div>
+            <div class="product-reasons">
+              ${reasons.map((r) => `<div class="product-reason"><span class="product-reason-icon">✓</span><span>${esc(r)}</span></div>`).join("")}
+              ${(p.warnings || []).map((w) => `<div class="product-reason warn"><span class="product-reason-icon">⚠</span><span>${esc(w)}</span></div>`).join("")}
+            </div>
+            <div class="product-price"><div>₹${Number(p.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span>MRP · ${esc(p.price_band)}${p.requires_prescription ? " · prescription required" : ""}</span></div>
+              <div class="product-id">ID ${p.product_id}</div></div>
+          </div>`);
+      });
+      panelRes.insertAdjacentHTML("beforeend", `<details class="json"><summary>Structured output (JSON)</summary>
+        <pre>${esc(JSON.stringify({ request: req, response: d }, null, 2))}</pre></details>`);
+    }
+
+    function scoreParts(b) {
+      if (!b) return "";
+      const lab = { relevance: "relevance", dosage_form: "form", patient_fit: "patient", advice_fit: "advice", penalties: "penalty" };
+      return Object.entries(lab).filter(([k]) => k !== "penalties" || b[k] < -0.0005)
+        .map(([k, l]) => `${l} ${b[k] >= 0 ? "+" : ""}${Number(b[k]).toFixed(2)}`).join(" · ");
+    }
+
+    $("btn-submit").onclick = submit;
+    ["in-user", "in-doctor"].forEach((id) => $(id).addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey || id === "in-doctor" || !$("in-doctor").value)) { e.preventDefault(); submit(); }
+    }));
+    $("btn-context").onclick = () => { $("context-row").classList.toggle("open"); $("btn-context").classList.toggle("on"); };
+    $("show-scenarios").onclick = showWelcome; $("home").onclick = showWelcome;
+    // ?demo=N auto-runs scenario N (1-based) once the model is ready, e.g. /?demo=1
+    const demoN = Number(new URLSearchParams(location.search).get("demo"));
+    (async () => {
+      await loadScenarios();
+      await checkHealthUntilReady();
+      if (demoN && examples[demoN - 1]) runScenario(examples[demoN - 1]);
+    })();
+    async function checkHealthUntilReady() {
+      for (;;) {
+        try {
+          const h = await (await fetch("/api/health")).json();
+          if (h.ready) { setStatus("online", "Online — 317,407 products"); $("btn-submit").disabled = false; return; }
+          if (h.error) { setStatus("offline", "Failed to load"); return; }
+          setStatus("loading", "Loading catalog…");
+        } catch { setStatus("offline", "API offline"); }
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    }
+  </script>
+</body>
+</html>

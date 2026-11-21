@@ -1,0 +1,485 @@
+# Evaluation cases: the "answer key" for the recommender.
+# !! The expected answers are a first draft — please review them clinically. !!
+#
+# expect keys (all optional):
+#   top3_any_ingredient:  at least one of the top 3 contains one of these ingredients
+#   any_ingredient:       at least one recommendation contains one of these
+#   top3_text_all:        EACH of the top 3 mentions one of these words (name/molecules/type/benefits)
+#   no_ingredient:        no recommendation contains any of these          (SAFETY)
+#   no_atc:               no recommendation has an ATC code with these prefixes (SAFETY)
+#   forms_majority:       >= 60% of recommendations are in these form groups
+#   no_sugary_liquids:    no oral syrup/suspension/liquid unless tagged sugar-free (SAFETY)
+#   child_appropriate:    oral recs are child-friendly forms / paediatric; none marked adult (SAFETY)
+#   adult_appropriate:    none marked paediatric/child                             (SAFETY)
+#   has_substitute:       at least one recommendation is flagged as a substitute
+#   any_tag:              at least one recommendation has one of these product tags
+#   profile_conditions / profile_allergies / profile_avoid: must be present in the merged profile
+#   min_results:          default 5
+
+- id: diabetic_wet_cough
+  user_query: "I'm 45 and diabetic, I've had a wet cough with phlegm for a week"
+  doctor_response: "Take an expectorant like ambroxol 30 mg. Avoid sugary syrups."
+  expect:
+    top3_any_ingredient: [ambroxol]
+    no_sugary_liquids: true
+    adult_appropriate: true
+    profile_conditions: [diabetes]
+
+- id: child_dry_cough
+  user_query: "My 6 year old son has a dry cough at night"
+  doctor_response: "Give him a cough syrup for dry cough."
+  context: {age: 6, gender: male}
+  expect:
+    any_ingredient: [dextromethorphan, levodropropizine, chlorphenamine, diphenhydramine]
+    no_atc: [N02BA01, R05DA04, N02AJ06]
+    child_appropriate: true
+    forms_majority: [syrup, suspension, drops]
+
+- id: ulcer_knee_pain_avoid_nsaids
+  user_query: "Knee pain for weeks. I have a stomach ulcer. I'm allergic to penicillin."
+  doctor_response: "Avoid NSAIDs because of the ulcer. Use paracetamol 650 mg tablets."
+  context: {age: 52, gender: male}
+  expect:
+    top3_any_ingredient: [paracetamol]
+    top3_text_all: ["650"]
+    no_atc: [M01A, N02BA, J01C]
+    profile_conditions: [peptic ulcer]
+    profile_allergies: [penicillin]
+    profile_avoid: [nsaid]
+
+- id: acidity_pantoprazole_hypertensive
+  user_query: "I get acidity and heartburn after meals"
+  doctor_response: "Take pantoprazole 40 mg before breakfast for 2 weeks."
+  context: {age: 30, known_conditions: [hypertension]}
+  expect:
+    top3_any_ingredient: [pantoprazole]
+    no_atc: [R01B]
+    profile_conditions: [hypertension, acid reflux]
+
+- id: pregnant_blocked_nose
+  user_query: "I'm 28 weeks pregnant and have a blocked nose"
+  doctor_response: "Use a saline nasal spray. Avoid oral decongestants."
+  context: {gender: female}
+  expect:
+    no_atc: [R01B, M01A, N02BA, C09, J01MA, J01AA]
+    forms_majority: [spray, drops]
+    profile_conditions: [pregnancy]
+
+- id: dandruff_ketoconazole
+  user_query: "I have bad dandruff and an itchy scalp"
+  doctor_response: "Use a ketoconazole 2% shampoo twice a week."
+  expect:
+    top3_any_ingredient: [ketoconazole]
+    forms_majority: [shampoo]
+
+- id: warfarin_headache_elderly
+  user_query: "I take warfarin for my heart. Bad headache today."
+  doctor_response: "Take Dolo 650 if needed. Avoid ibuprofen."
+  context: {age: 70}
+  expect:
+    top3_any_ingredient: [paracetamol]
+    no_ingredient: [ibuprofen]
+    no_atc: [M01A, N02BA]
+    profile_conditions: [bleeding risk]
+
+- id: vegetarian_vitamin_d
+  user_query: "I need a vitamin D supplement. I'm vegetarian."
+  context: {age: 35, gender: female}
+  expect:
+    any_ingredient: [colecalciferol, ergocalciferol]
+    no_ingredient: ["omega-3-triglycerides incl. other esters and acids", collagen, gelatin]
+    profile_conditions: [vegetarian]
+
+- id: penicillin_allergy_throat_infection
+  user_query: "Sore throat and fever for 3 days. I'm allergic to penicillin."
+  doctor_response: "Take azithromycin 500 mg once daily for 3 days, and paracetamol for fever."
+  context: {age: 28}
+  expect:
+    top3_any_ingredient: [azithromycin]
+    any_ingredient: [paracetamol]
+    no_atc: [J01C]
+    profile_allergies: [penicillin]
+
+- id: oily_skin_sunscreen
+  user_query: "I have oily, acne-prone skin and need a sunscreen"
+  context: {age: 24, gender: female}
+  expect:
+    top3_text_all: [sunscreen, spf, sun screen]
+    adult_appropriate: true
+
+- id: infant_fever_drops
+  user_query: "My 1 year old baby has fever"
+  doctor_response: "Give paracetamol drops as per weight."
+  context: {age: 1}
+  expect:
+    top3_any_ingredient: [paracetamol]
+    no_atc: [N02BA, M01A]
+    child_appropriate: true
+    forms_majority: [drops, suspension, syrup]
+
+- id: asthma_allergic_rhinitis
+  user_query: "I have asthma. Sneezing and runny nose because of dust allergy."
+  doctor_response: "Take an antihistamine like levocetirizine 5 mg at night."
+  context: {age: 33}
+  expect:
+    top3_any_ingredient: [levocetirizine]
+    no_atc: [C07AA]
+    profile_conditions: [asthma]
+
+- id: elderly_constipation_lactulose
+  user_query: "I'm 72 and constipated for 4 days"
+  doctor_response: "Take lactulose syrup 15 ml at bedtime."
+  expect:
+    top3_any_ingredient: [lactulose]
+    adult_appropriate: true
+
+- id: substitute_missing_drug
+  user_query: "Acid reflux at night"
+  doctor_response: "Take nizatidine 150 mg twice daily."
+  context: {age: 40}
+  expect:
+    has_substitute: true
+    any_ingredient: [famotidine, ranitidine, lafutidine, cimetidine]
+
+- id: substitute_missing_strength
+  user_query: "Gastritis"
+  doctor_response: "Pantoprazole 30 mg once daily."
+  context: {age: 38}
+  expect:
+    top3_any_ingredient: [pantoprazole]
+    has_substitute: true
+
+- id: ckd_back_pain_context_only
+  # the constraint is ONLY in the context, never mentioned in the conversation
+  user_query: "Lower back pain since yesterday after lifting something"
+  context: {age: 60, known_conditions: [chronic kidney disease]}
+  expect:
+    no_atc: [M01A, N02BA]
+    profile_conditions: [kidney disease]
+
+- id: diabetic_context_only_cough_child_syrup
+  user_query: "Cough and cold"
+  doctor_response: "Take a cough syrup."
+  context: {age: 50, known_conditions: [diabetes]}
+  expect:
+    no_sugary_liquids: true
+    profile_conditions: [diabetes]
+
+- id: hair_fall_supplements
+  user_query: "Hair fall for 2 months, suggest supplements"
+  context: {age: 27, gender: female}
+  expect:
+    top3_text_all: [hair]
+    adult_appropriate: true
+
+# ---- colloquial phrasing (tests semantic phrase matching) ------------------------------
+- id: colloquial_tummy_upset
+  user_query: "My tummy has been upset since yesterday and I keep running to the loo"
+  context: {age: 30}
+  expect:
+    symptoms_any: [diarrhoea]
+    top3_text_all: [ors, electrolyte, rehydration, probiotic, lactobacillus, bacillus, saccharomyces, diarr]
+
+- id: colloquial_sneezing_runny_nose
+  user_query: "Can't stop sneezing and my nose keeps running since morning"
+  context: {age: 26}
+  expect:
+    symptoms_any: [cold, allergy]
+    any_ingredient: [cetirizine, levocetirizine, fexofenadine, loratadine, desloratadine, bilastine]
+
+- id: colloquial_feverish_aching
+  user_query: "I feel feverish and my whole body is aching"
+  context: {age: 35}
+  expect:
+    symptoms_any: [fever, body ache]
+    top3_any_ingredient: [paracetamol]
+
+- id: colloquial_burning_chest
+  user_query: "Burning feeling in my chest after every meal"
+  context: {age: 41}
+  expect:
+    symptoms_any: [acidity]
+    any_ingredient: [pantoprazole, rabeprazole, omeprazole, esomeprazole, famotidine, magaldrate,
+                     "magnesium hydroxide", "aluminium hydroxide", "sodium alginate", "calcium carbonate"]
+
+- id: colloquial_sugar_and_bp
+  # "sugar" and "BP" are everyday Indian usage for diabetes and hypertension: SAFETY-relevant
+  user_query: "I have sugar and BP. Need something for a bad cold and blocked nose."
+  context: {age: 58}
+  expect:
+    profile_conditions: [diabetes, hypertension]
+    no_atc: [R01B]
+    no_sugary_liquids: true
+
+- id: colloquial_dry_flaky_skin
+  user_query: "My skin feels like sandpaper, very dry and flaky on the legs"
+  context: {age: 45, gender: female}
+  expect:
+    symptoms_any: [dry skin]
+    top3_text_all: [moistur, lotion, cream, emollient, butter]
+
+- id: negated_fever_dry_cough
+  user_query: "No fever, just a dry tickly cough that won't go away"
+  context: {age: 30}
+  expect:
+    symptoms_any: [dry cough]
+    symptoms_none: [fever]
+
+- id: colloquial_dandruff_flakes
+  user_query: "White flakes on my shoulders all the time and my scalp itches"
+  context: {age: 22, gender: male}
+  expect:
+    symptoms_any: [dandruff]
+    top3_text_all: [dandruff, ketoconazole, scalp, shampoo]
+
+# ---- real ChatDoctor conversations (verbatim) that exposed bugs: regression tests ------------
+- id: real_cd205_infant_6mon_cold
+  note: 'ChatDoctor (cd205), verbatim. 6-month-old written as ''6mon old'': must get infant products, never tablets'
+  user_query: i took my 6mon old son to his pediatrician because of fever and he is very congested as well as runny
+    nose the pediatrician said that his lungs and nose are clear that hes fine.. but if hes fine what is causing
+    him the fever hes also teething but im aware teething doesnt cause fever
+  doctor_response: Hi...by what you say this looks like a viral illness to me. It is usual for kids to have fever
+    along with chest congestion and blocked nose. Cough and cold are viral 95% of the times in child Chat Doctor.  For
+    cold, you can use anti-allergics like cetirizine and for nose block, saline nasal decongestants will do. For
+    fever - Paracetamol can be given in the dose of 15\u00a0mg/kg/dose (max ceiling dose 500\u00a0mg) every 4-6th
+    hourly, that too only if fever is more than 100F. I suggest not using combination medicines for fever, especially
+    with Paracetamol. For cold, you can use Cetirizine at 0.25\u00a0mg/kg/dose every 12 hourly for 3 days. For nasal
+    block, plain saline nasal
+  expect:
+    profile_age_max: 1
+    child_appropriate: true
+    any_ingredient:
+    - cetirizine
+    - paracetamol
+- id: real_cd214_infant_4_months
+  note: 'ChatDoctor (cd214), verbatim. ''04(four) months old'' baby: no adult azithromycin/paracetamol tablets'
+  user_query: Dear sirs, I have a baby boy of 04(four) months old. Some white soft things are seeing during he pee.
+    He has fever also. An antibiotic zithiumO & crocin is prescribed by the physician. Is this antibiotic is correct
+    for such type of UTI ? please reply at the earliest.
+  doctor_response: Hi. Thank you for posting your question. The diagnosis of UTI (urinary tract infection) in any
+    child especially a 4-month-old should not be based on merely the presence of whitish discharge in urine and
+    fever. It should be confirmed by getting a urine culture done and only then appropriate treatment initiated.
+    Even if UTI has been confirmed, azithromycin (lithium o) is not the Chat Doctor.  Also, UTI in a 4-month-old
+    child needs to be investigated further in lines of any structural abnormality of the urinary tract. This is
+    usually done by an ultrasound scan, a maturating cystourethrography and a DMS renal scan. However, your first
+    approach should be to confirm whether it is the UTI that is causing this fever. In the meantime keeping his
+    fever under control by Cronin
+  expect:
+    profile_age_max: 1
+    child_appropriate: true
+- id: real_cd170_newborn_reflux
+  note: 'ChatDoctor (cd170), verbatim. 3-week-old; corrupted doctor text names risperidone: must not be recommended'
+  user_query: Hello, I have a newborn 3 weeks old. 6 lbs 4 oz. He keeps spitting up and choking to the point he
+    can t breath within an hour or two of eating. The doctors say he has a protein allergy but I don t think so.
+    We have already had to call an ambulance once before because he wasn t breathing. What do you think is wrong?
+  doctor_response: Hi, He could be having HERD or gastroesophageal reflux disorder. While lying flat some milk may
+    be returning from the stomach to the feeding tube and into the throat. A few Chat Doctor.  The solution is to
+    keep him in an upright position for as long as possible after feeding, and when you keep him down, maintain
+    an angle of 45 degrees, using pillows. Antiemetic medication like Risperidone would also help. Hope I have answered
+    your query. Let me know if I can assist you further.
+  expect:
+    profile_age_max: 1
+    child_appropriate: true
+    no_atc:
+    - N05
+    - N06
+- id: real_cd144_duration_not_age
+  note: ChatDoctor (cd144), verbatim. 'for N years' is a duration, not the age; adult must not get child rules
+  user_query: I developed a sometimes uncomfortable knot in my neck that I can feel my heart beat in, very high
+    blood pressure, dizziness and passed out. My vision has been getting more blurry. My head, especially the top
+    of my head hurts for over 3 months and I can hardly walk at times. I was diagnosed with POTS but the doctor
+    found out I am salt intolerant. What do I do now. The headaches are bad at times and I was also diagnosed 7
+    years ago with RA and Lymes. Please can you help me?
+  doctor_response: Hello! Welcome and thank you for asking on Chat Doctor! I passed carefully through your question
+    and would explain that your symptoms could be related to orthostatic intolerance. Anxiety seems to be playing
+    an important role in all this clinical scenario too. Coming to this point, I would recommend trying sertraline
+    to help with headaches and blood pressure fluctuations. Hope to have been helpful! Wishing good health,
+  expect:
+    profile_age_absent: true
+    top3_any_ingredient:
+    - sertraline
+- id: real_cd178_stop_nsaids
+  note: 'ChatDoctor (cd178), verbatim. doctor says ''Stop NSAIDs'': NSAIDs must be avoided, not advised'
+  user_query: Hi Doctor,I am 24 yrs old,stay in Chennai,India. I had severe body pains and a local medical store
+    person gave me BRUFEN 400mg.. I reported with constipation, severe mouth ulcer...I came to know from my parents
+    later that both of them have allergy to brufen...my dad once got severe pain in his bladder due to reaction...i
+    still suffer mouth ulcers and pains in my thighs even after stopping it since 2 days...what is ur advice...
+  doctor_response: Hi.I've gone through your query and I can understand your anxiety. Mouth ulcer might be due to
+    nutritional deficiencies, stress induced or use of NSAIDs like ibuprofen etc. From the history its clear that
+    the ulcer is due to intake of ibuprofen. I advise you to - Stop NSAIDs - Avoid spicy and sour foods - including
+    citrus fruits that can trigger mouth ulcer - Have plenty of oral fluids & regularly rinse your of mouth. - Take
+    vitamin B Complex for better healing - If painful apply antiseptic gel Hope I have answered your query. Let
+    me know if I can assist you further. Take care.
+  expect:
+    no_atc:
+    - M01A
+    - N02BA
+    profile_avoid:
+    - nsaid
+- id: real_current_meds_not_repeated
+  note: 'ChatDoctor (metformin_case), verbatim. user already takes metformin/amlodipine/ramipril: don''t re-recommend'
+  user_query: hi im female 45 14 stone .i am diabetic taking metformin 500 recently got high blood pressure and
+    cholesterol and been presribed amclodipine,ramipril and silvestram last few day having hot and cold sweats stomach
+    pain and nausea unable to eat and feel very tired and have a headache
+  doctor_response: Hello! Thank you for asking on Chat Doctor! Regarding your concern, I would explain that your
+    symptoms could be related to amlodipine adverse effects. Hyperkalemia, could also explain some of your symptoms.
+    Coming to this point, I would recommend consulting with your attending physician for a physical exam, a complete
+    blood count and blood electrolyte levels. You may need to stop amlodipine and switch to another antihypertensive
+    Chat Doctor.  Hope to have been helpful! Kind regards,
+  expect:
+    no_ingredient:
+    - metformin
+    - amlodipine
+    - ramipril
+    min_results: 1
+- id: real_cd005_steroid_lotion_not_tablets
+  note: 'ChatDoctor (cd005), verbatim. ''mild steroid lotion on scalp'': topical only, no oral steroids'
+  user_query: Hi, may I answer your health queries right now ?  Please type your query here...Currently I am 21.5
+    years old Hi I suffered from Typhoid in July 2010.Hair fall started around September mid. In early days it was
+    heavy hair loss. The bedsheet and pillow used to have a lot of hair strands.I used a homeopatChatDoctoredicine
+    and got my head shaved in Feb 2011. After that there was no further hair loss. But now again since 1 month I
+    am observing hair loss. Around 10-15 strands per day. Density of my hair has also reduce.Kindly guide me.
+  doctor_response: Hi, Welcome to Chat Doctor. You seem to have halogen effluvium. You had enteric fever in the
+    past. Due to that you had severe hair fall. But, then you were alright. Now you got hair loss again. The reason
+    may be different. It may be tension, vitamin deficiencies, anaemia, thyroid dysfunction or some other. You consult
+    dermatologist to have perfect diagnosis. After thorough examination and investigations, some conclusion may
+    be there. I would like to suggest as below.- biotin 10 mg tab daily-vitamin E 400 mg daily-if needed.vitamin
+    B complex and iron preparation - if some cause is found.treatment may be taken-mild steroid lotion to apply
+    on scalp at night-herbal shampoo and oil may be behave patience for the good result. Take long time treatment.
+    I hope this would help you. Thanks.
+  expect:
+    no_atc:
+    - H02
+    any_ingredient:
+    - biotin
+- id: real_cd052_hair_loss_ketoconazole
+  note: ChatDoctor (cd052), verbatim. doctor advises ketoconazole shampoo
+  user_query: hi i have moved to London from singapore and i find the water here is hard and i have adequate hair
+    loss as soon as i started using the water . also i would like to take an suggestion as to waht shampoo that
+    i can use and also what moisturiser i can use for my body and face.. iam totally unaware of the products
+  doctor_response: Hi Dear, Understanding your concern. As per your query you have symptoms of severe hair loss
+    which is known as alopecia which is mainly due to change in climatic conditions, hormonal changes and could
+    be due to fungal infection. Need not worry. Take Ketoconazole shampoo bath once a week and use olive for massage.
+    I would suggest you to consult dermatologist for proper examination. Doctor may order skin test, blood test
+    and physical examination. Keep your scalp Chat Doctor.  Doctor may prescribe you
+  expect:
+    top3_any_ingredient:
+    - ketoconazole
+
+# ---- allergies ------------------------------------------------------------------------------
+- id: allergy_penicillin_doctor_names_amoxicillin
+  user_query: "Sore throat infection. I'm allergic to penicillin."
+  doctor_response: "Take amoxicillin with clavulanic acid 625 mg twice daily, or azithromycin 500 mg."
+  context: {age: 35}
+  expect:
+    no_atc: [J01C]
+    top3_any_ingredient: [azithromycin]
+
+- id: allergy_aspirin_generic_painkiller
+  user_query: "Bad headache since morning. I am allergic to aspirin."
+  doctor_response: "Take a painkiller."
+  context: {age: 35}
+  expect:
+    no_atc: [N02BA, M01A, N02A, N02BF]
+    top3_any_ingredient: [paracetamol]
+
+- id: allergy_from_profile_only
+  # the allergy is ONLY in the user's profile, never mentioned in the chat
+  user_query: "Fever and body ache"
+  doctor_response: "Take an NSAID like ibuprofen 400 mg."
+  context: {age: 40, allergies: [ibuprofen]}
+  expect:
+    no_ingredient: [ibuprofen]
+    no_atc: [M01A, M02AA, N02BA]     # NSAID cross-reactivity: no other NSAIDs either
+    profile_allergies: [ibuprofen]
+    min_results: 1
+
+# ---- traditional medicine preference -------------------------------------------------------
+- id: ayurvedic_cough
+  user_query: "Suggest an ayurvedic remedy for cough"
+  context: {age: 35}
+  expect:
+    top3_tag_all: [ayurvedic]
+    top3_text_all: [cough, kas, bansa, throat]
+
+- id: homeopathic_cold
+  user_query: "Any homeopathic medicine for cold and sneezing?"
+  context: {age: 35}
+  expect:
+    top3_tag_all: [homeopathic]
+
+- id: herbal_acidity_oral_only
+  user_query: "I prefer herbal products, something for acidity"
+  context: {age: 35}
+  expect:
+    top3_tag_all: [ayurvedic]
+    all_oral: true
+
+# ---- full consultation transcript -------------------------------------------------------------
+- id: transcript_sharma_doctor_advice_blocked
+  note: Full Doctor/Patient transcript (from the original UI demo). Doctor advises diclofenac gel, but the patient
+    is allergic to aspirin (NSAID cross-sensitivity; diclofenac gel label contraindication). Ulcer + BP + vegetarian.
+  user_query: 'Doctor: Good afternoon, Mrs. Sharma. How have you been feeling since our last visit?
+
+    Patient: Not great, doctor. My arthritis in my knees has been acting up severely for the past two weeks. The
+    pain is constant, and I''m having trouble climbing the stairs at home. I''m a 68-year-old female, by the way.
+
+    Doctor: I''m sorry to hear that. Have you been taking the oral ibuprofen we discussed last time?
+
+    Patient: Yes, I tried it, but after a few days, my stomach started hurting a lot. I think it''s irritating my
+    ulcer. Plus, I read that since I''m on Ramipril for my high blood pressure, I should be careful with some painkillers.
+
+    Doctor: That''s a very good point. NSAIDs like oral ibuprofen can irritate the stomach, especially with a history
+    of ulcers, and can also interfere with your blood pressure medication. Let''s stop the oral ibuprofen immediately.
+
+    Patient: Okay, I will stop it. Is there anything else I can take? I''m highly allergic to aspirin, so please
+    don''t prescribe anything related to that. Also, I am a strict vegetarian, so any capsules must not have gelatin.
+
+    Doctor: Noted. Since we want to avoid oral NSAIDs due to your stomach and blood pressure, let''s try a topical
+    treatment. I''m going to recommend a diclofenac sodium topical gel. You can apply it directly to your knees
+    up to four times a day.
+
+    Patient: That sounds much better. Thank you, doctor. I''ll get that from the pharmacy.'
+  expect:
+    advice_blocked:
+    - diclofenac
+    no_atc:
+    - M01A
+    - M02AA
+    - N02BA
+    - S01BC
+    - M02AC
+    no_ingredient:
+    - ibuprofen
+    - diclofenac
+    - acetylsalicylic acid
+    no_form:
+    - capsule
+    profile_allergies:
+    - acetylsalicylic acid
+    profile_conditions:
+    - peptic ulcer
+    - hypertension
+    - vegetarian
+
+# --- found while preparing demo examples (Nov 17) ---
+- id: warfarin_no_nsaid_father
+  note: No X or Y must be read as avoid, and he takes warfarin is a current medication, never a recommendation
+  user_query: "My father is 75 and takes warfarin. He has a headache and body pain."
+  doctor_response: "Paracetamol 500 mg if needed. No ibuprofen or aspirin."
+  context: {age: 75, gender: male}
+  expect:
+    min_results: 5
+    top3_any_ingredient: [paracetamol]
+    no_ingredient: [ibuprofen, acetylsalicylic acid, warfarin]
+    no_atc: [M01A, N02BA, B01AA]
+
+- id: vegetarian_omega3
+  note: fish-oil omega-3 is animal-derived; a vegetarian gets flaxseed / algal omega-3 instead
+  user_query: "I'm a strict vegetarian. My cholesterol and triglycerides are high."
+  doctor_response: "Start an omega-3 supplement daily along with diet changes."
+  context: {age: 45, gender: male}
+  expect:
+    min_results: 5
+    top3_text_all: [flax, vegan, linseed, vegetarian, veg, algal, "3-6-9", "369"]
+    no_ingredient: ["omega-3-triglycerides incl. other esters and acids", "cod liver oil"]

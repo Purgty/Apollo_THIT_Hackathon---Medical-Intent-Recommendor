@@ -1,0 +1,16 @@
+# Python 3.11. On Windows keep the venv on a SHORT path (torch has very deep file paths that hit the
+# 260-character limit inside long project folders), e.g.:
+#   py -3.11 -m venv C:\Users\<you>\.venvs\apollo
+#   C:\Users\<you>\.venvs\apollo\Scripts\python -m pip install -r requirements.txt
+pandas==2.2.3
+numpy==1.26.4
+pyarrow==17.0.0              # parquet; 18+ needs NumPy 2
+rapidfuzz==3.14.6            # fuzzy ingredient-name matching
+pydantic==2.10.4
+PyYAML==6.0.3
+scikit-learn==1.9.1          # TF-IDF keyword search
+sentence-transformers==3.3.1 # semantic search (all-MiniLM-L6-v2)
+torch==2.5.1                 # CPU build is fine
+fastapi==0.115.6             # web API + UI
+uvicorn==0.32.1
+openai==1.58.1               # optional: OpenAI-compatible client for an LLM extractor (Ollama / LM Studio / hosted)
